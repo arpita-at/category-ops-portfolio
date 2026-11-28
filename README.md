@@ -20,7 +20,7 @@ SKU master  ->  PO  ->  Invoice  ->  ASN  ->  GRN  ->  Short claim
 All brands, vendors, SKUs, POs and invoices are invented for practice. Nothing here comes
 from a real company.
 
-## The four projects
+## The six projects
 
 | # | Project | Built with | What it answers |
 |---|---------|-----------|-----------------|
@@ -146,11 +146,11 @@ Settings cell rather than `TODAY()`, so the acceptance checks are repeatable. Se
 
 **.github/workflows/ops-checks.yml** runs on every push and every Monday at 09:00 IST: it reruns the master checker and the pre-ASN check, rebuilds both workbooks, verifies all four projects against the answer key (the run fails if any finding is missed), builds the digest, shows the digest table on the run page, runs the seven acceptance tests and the simulated day for the replenishment service, and saves every report as a downloadable artifact.
 
-## Publishing this repo
-
-The repo is committed locally with no remote. To put it on GitHub under your own account,
-from this folder:
+## Running it yourself
 
 ```bash
-gh repo create category-ops-portfolio --public --source . --push
+git clone https://github.com/arpita-at/category-ops-portfolio.git
+cd category-ops-portfolio
+pip install -r requirements.txt
+python verify.py
 ```
