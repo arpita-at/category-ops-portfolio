@@ -1,0 +1,37 @@
+cost_centre_name,owner,account,account_name,cost_type,budget_rs,actual_rs,variance_rs,variance_pct,direction,pct_of_total_adverse,materiality
+Supply Chain,Devika Menon,6100,Freight & Logistics,Variable,76653500.0,82319290.0,5665790.0,7.4,Adverse,22.9,Material
+Sales & Marketing,Nikhil Rao,6200,Advertising & Promotions,Variable,41000000.0,46347814.3,5347814.3,13.0,Adverse,21.6,Material
+Plant Operations,Satish Kulkarni,6020,Contract Labour,Variable,16200000.0,18854697.88,2654697.88,16.4,Adverse,10.7,Material
+Plant Operations,Satish Kulkarni,6010,Salaries & Wages,Fixed,36775200.0,39166150.0,2390950.0,6.5,Adverse,9.7,Material
+Plant Operations,Satish Kulkarni,6700,Power & Utilities,Variable,26520000.0,28557693.03,2037693.03,7.7,Adverse,8.2,Material
+Information Technology,Arun Pillai,6500,Software Subscriptions,Fixed,17100000.0,19090030.77,1990030.77,11.6,Adverse,8.0,Material
+Information Technology,Arun Pillai,6010,Salaries & Wages,Fixed,15338400.0,16359450.0,1021050.0,6.7,Adverse,4.1,Material
+Supply Chain,Devika Menon,6110,Warehousing,Variable,12600000.0,13479954.11,879954.11,7.0,Adverse,3.6,Material
+Supply Chain,Devika Menon,6010,Salaries & Wages,Fixed,20466600.0,21218400.0,751800.0,3.7,Adverse,3.0,
+Plant Operations,Satish Kulkarni,6600,Repairs & Maintenance,Variable,8190000.0,8891982.87,701982.87,8.6,Adverse,2.8,Material
+Sales & Marketing,Nikhil Rao,6300,Travel & Conveyance,Variable,4050000.0,4475549.74,425549.74,10.5,Adverse,1.7,
+Product Development,Joseph Thomas,6010,Salaries & Wages,Fixed,13767600.0,14035800.0,268200.0,1.9,Adverse,1.1,
+Finance & Accounts,Ritu Sharma,6010,Salaries & Wages,Fixed,12196800.0,12434400.0,237600.0,1.9,Adverse,1.0,
+Human Resources,Fatima Shaikh,6010,Salaries & Wages,Fixed,7669200.0,7818600.0,149400.0,1.9,Adverse,0.6,
+Product Development,Joseph Thomas,6600,Repairs & Maintenance,Variable,1456000.0,1571228.74,115228.74,7.9,Adverse,0.5,
+Plant Operations,Satish Kulkarni,6110,Warehousing,Variable,6300000.0,6349985.96,49985.96,0.8,Adverse,0.2,
+Supply Chain,Devika Menon,6300,Travel & Conveyance,Variable,1620000.0,1634456.07,14456.07,0.9,Adverse,0.1,
+Supply Chain,Devika Menon,6020,Contract Labour,Variable,5400000.0,5414083.68,14083.68,0.3,Adverse,0.1,
+Sales & Marketing,Nikhil Rao,6500,Software Subscriptions,Fixed,1620000.0,1633107.52,13107.52,0.8,Adverse,0.1,
+Supply Chain,Devika Menon,6500,Software Subscriptions,Fixed,1080000.0,1084531.19,4531.19,0.4,Adverse,0.0,
+Plant Operations,Satish Kulkarni,6500,Software Subscriptions,Fixed,810000.0,814236.58,4236.58,0.5,Adverse,0.0,
+Product Development,Joseph Thomas,6500,Software Subscriptions,Fixed,2700000.0,2703919.98,3919.98,0.1,Adverse,0.0,
+Information Technology,Arun Pillai,6600,Repairs & Maintenance,Variable,2002000.0,2004505.0,2505.0,0.1,Adverse,0.0,
+Human Resources,Fatima Shaikh,6500,Software Subscriptions,Fixed,1350000.0,1351876.39,1876.39,0.1,Adverse,0.0,
+Product Development,Joseph Thomas,6300,Travel & Conveyance,Variable,1350000.0,1350863.19,863.19,0.1,Adverse,0.0,
+Information Technology,Arun Pillai,6400,Professional Fees,Fixed,6300000.0,6298484.9,-1515.1,-0.0,Favourable,-0.0,
+Information Technology,Arun Pillai,6300,Travel & Conveyance,Variable,810000.0,804185.87,-5814.13,-0.7,Favourable,-0.0,
+Plant Operations,Satish Kulkarni,6300,Travel & Conveyance,Variable,810000.0,802410.65,-7589.35,-0.9,Favourable,-0.0,
+Sales & Marketing,Nikhil Rao,6400,Professional Fees,Fixed,2700000.0,2689049.84,-10950.16,-0.4,Favourable,-0.0,
+Finance & Accounts,Ritu Sharma,6300,Travel & Conveyance,Variable,1080000.0,1068899.78,-11100.22,-1.0,Favourable,-0.0,
+Human Resources,Fatima Shaikh,6300,Travel & Conveyance,Variable,990000.0,978237.01,-11762.99,-1.2,Favourable,-0.0,
+Finance & Accounts,Ritu Sharma,6500,Software Subscriptions,Fixed,2340000.0,2324533.82,-15466.18,-0.7,Favourable,-0.1,
+Finance & Accounts,Ritu Sharma,6400,Professional Fees,Fixed,7650000.0,7606339.16,-43660.84,-0.6,Favourable,-0.2,
+Human Resources,Fatima Shaikh,6400,Professional Fees,Fixed,3420000.0,3146788.28,-273211.72,-8.0,Favourable,-1.1,
+Sales & Marketing,Nikhil Rao,6010,Salaries & Wages,Fixed,18295200.0,17013600.0,-1281600.0,-7.0,Favourable,-5.2,Material
+Product Development,Joseph Thomas,6400,Professional Fees,Fixed,8550000.0,6678644.02,-1871355.98,-21.9,Favourable,-7.6,Material

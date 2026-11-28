@@ -1,6 +1,6 @@
 # Category Ops Portfolio
 
-Six small projects that guard the PO to GRN flow, built by **Arpita Tiwari** on one shared
+Eight small projects that guard the PO to GRN flow and the money behind it, built by **Arpita Tiwari** on one shared
 practice data pack.
 
 Each project protects a different step. The master checker and the pre-ASN check stop
@@ -20,7 +20,7 @@ SKU master  ->  PO  ->  Invoice  ->  ASN  ->  GRN  ->  Short claim
 All brands, vendors, SKUs, POs and invoices are invented for practice. Nothing here comes
 from a real company.
 
-## The six projects
+## The eight projects
 
 | # | Project | Built with | What it answers |
 |---|---------|-----------|-----------------|
@@ -30,6 +30,8 @@ from a real company.
 | 4 | [Pre-ASN Invoice Check](04-pre-asn-check/) | Python | Whether an invoice matches its PO before the ASN goes out |
 | 5 | [Weekly Ops Digest](05-weekly-ops-digest/) | Python | What each brand manager must act on this Monday, built from the first four |
 | 6 | [Auto-Replenishment Service](06-auto-replenishment/) | FastAPI, SQLite | Runs procure to pay and order to cash, and refuses the writes that break a rule |
+| 7 | [Budget Variance Analysis](07-budget-variance-analysis/) | Excel | How big the variance is, whether it matters, what drove it, and what the year closes at |
+| 8 | [SQL Reporting Pack](08-sql-reporting-pack/) | SQL, SQLite | The review questions a variance table cannot answer: concentration, outliers, pace, drivers |
 
 ### 1. PO-to-GRN Tracker
 
@@ -142,9 +144,40 @@ Settings cell rather than `TODAY()`, so the acceptance checks are repeatable. Se
 
 **05-weekly-ops-digest/** turns the other four projects into one action list per brand manager: short claims to raise (with the claim-by date), POs expiring with stock unshipped, invoices that will fail the ASN, master data to fix, and stock-out or dead-stock SKUs. Run `python weekly_digest.py --data ../data --asof 2026-11-30`.
 
-**06-auto-replenishment/** is the only project that writes rather than reports: a FastAPI service of 18 endpoints over one SQLite stock ledger that runs procure to pay and order to cash, with the twelve master data rules and the eight pre-ASN checks imported from projects 2 and 4 and enforced at the point of writing. `python jobs/run_day.py` plays one simulated day. See its [README](06-auto-replenishment/).
+**06-auto-replenishment/** is the only project that writes rather than reports: a FastAPI service of 19 endpoints over one SQLite stock ledger that runs procure to pay and order to cash, with the twelve master data rules and the eight pre-ASN checks imported from projects 2 and 4 and enforced at the point of writing. `python jobs/run_day.py` plays one simulated day. See its [README](06-auto-replenishment/).
 
 **.github/workflows/ops-checks.yml** runs on every push and every Monday at 09:00 IST: it reruns the master checker and the pre-ASN check, rebuilds both workbooks, verifies all four projects against the answer key (the run fails if any finding is missed), builds the digest, shows the digest table on the run page, runs the seven acceptance tests and the simulated day for the replenishment service, and saves every report as a downloadable artifact.
+
+### 7. Budget Variance Analysis
+
+A monthly finance pack for an invented consumer business, built over **7 cost centres, 10
+accounts and 12 months**, 36 cost centre and account lines in all. Four cells on the
+Settings tab drive everything: the period mode, the as-of month, and the two materiality
+gates, Rs 500,000 and 5% of budget. One gate alone either floods the pack with small lines
+that happen to be 40% over, or hides a Rs 750,000 overspend on a large budget. Both cases
+are in this data. A price, volume and mix bridge splits the two largest cost lines into the
+three things a total variance hides, each block carrying its own must-be-zero check, and the
+Commentary tab drafts a sentence for the ten largest adverse variances from the numbers, then
+names the owner who has to supply the cause. The actuals are not typed in: every one is the
+sum of its own transactions, and a Settings cell proves it. `verify_workbook.py` recomputes
+all of it in plain Python and asserts that each derived cell really is a formula pointing at
+the right column, so the numbers hold up without Excel.
+
+### 8. SQL Reporting Pack
+
+The same invented year, read through SQL instead of Excel. A six table star schema,
+**1,358 spend transactions at document grain against 432 monthly budget lines**, and twelve
+numbered queries that each open with the question they answer and the technique they use.
+The two facts deliberately do not share a grain, because spend is a document on a date and a
+budget is a number agreed for a month, and joining them at their own grains is how a variance
+report quietly doubles. The queries cover a vendor Pareto, month on month run rate, budget
+burn against elapsed time, unit cost outliers scored against each vendor's own norm,
+seasonality by account, a two factor volume and rate split, a quarterly pivot by conditional
+aggregation, and an exception report that stacks three unrelated tests with UNION ALL.
+`python3 run_queries.py` rebuilds the database from the committed SQL, runs all twelve and
+writes 314 rows of CSV with no dependencies beyond the standard library. `dashboard-spec.md`
+is the Power BI page that sits on top: the model, every DAX measure written out, the slicers,
+and the reason each visual earns its place.
 
 ## Running it yourself
 

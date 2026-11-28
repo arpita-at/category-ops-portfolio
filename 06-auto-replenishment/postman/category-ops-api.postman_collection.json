@@ -1,0 +1,1344 @@
+{
+  "info": {
+    "_postman_id": "9f0f6b4a-5c2e-4a1b-9c3d-7e5a2b1c4d60",
+    "name": "Category Ops API: auto-replenishment",
+    "description": "Project 6 of the category operations portfolio: procure to pay and order to cash over one FastAPI service.\n\nThe folders run in order and chain through collection variables, so a full run is one working day: raise a PO, receive it short, hold the vendor invoice that does not match, sell the stock on, take the buyer's deduction and pay. The last folder is the refusals, which are the point of the service.\n\nNothing here touches a real system. The data pack is invented.\n\nStart the service first:\n    uvicorn app.main:app --port 8000\nfrom the 06-auto-replenishment folder, then run this collection against the local environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Setup",
+      "description": "Is the service up, and which SKU can this run use? Everything downstream reads the variables set here.",
+      "item": [
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// One id per run, so document numbers never collide when the collection is run",
+                  "// twice against the same live app.",
+                  "pm.collectionVariables.set(\"runId\", Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test(\"service reports ok\", () => pm.expect(body.status).to.eql(\"ok\"));",
+                  "pm.test(\"SKU master is seeded\", () => {",
+                  "    pm.expect(body.skus).to.be.a(\"number\");",
+                  "    pm.expect(body.skus).to.be.above(0);",
+                  "});",
+                  "pm.test(\"counters for open POs and open claims are present\", () => {",
+                  "    pm.expect(body).to.have.property(\"open_purchase_orders\");",
+                  "    pm.expect(body).to.have.property(\"open_claims\");",
+                  "});",
+                  "pm.collectionVariables.set(\"skuCount\", body.skus);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health",
+            "description": "Is the service up, and did it seed the SKU master? A zero count here means the data pack never loaded, so every later assertion would fail for the wrong reason."
+          },
+          "response": []
+        },
+        {
+          "name": "List the SKU master",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const skus = pm.response.json();",
+                  "pm.test(\"master rows come back\", () => {",
+                  "    pm.expect(skus).to.be.an(\"array\");",
+                  "    pm.expect(skus.length).to.be.above(0);",
+                  "});",
+                  "pm.test(\"every row carries the fields a PO needs\", () => {",
+                  "    [\"sku\", \"vendor\", \"case_pack\", \"mrp\", \"landing_price\", \"ean\", \"hsn\", \"gst_rate\"]",
+                  "        .forEach((field) => pm.expect(skus[0]).to.have.property(field));",
+                  "});",
+                  "",
+                  "const candidates = skus.filter((s) => s.ean && s.mrp && s.landing_price",
+                  "    && s.landing_price <= s.mrp && s.case_pack > 0);",
+                  "pm.test(\"the pack holds at least one orderable SKU\", () =>",
+                  "    pm.expect(candidates.length).to.be.above(0));",
+                  "pm.collectionVariables.set(\"candidates\", JSON.stringify(candidates.slice(0, 25)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/skus?limit=300",
+            "description": "Picks the candidates the rest of the run uses, so no SKU code is written into the collection by hand. A candidate has an EAN, an MRP, a landing price at or below MRP and a case pack, because anything else is refused later by a rule rather than by the test."
+          },
+          "response": []
+        },
+        {
+          "name": "Read stock and pick the SKU for this run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const stock = pm.response.json();",
+                  "pm.test(\"free stock never exceeds on hand\", () => {",
+                  "    stock.forEach((row) => pm.expect(row.free).to.be.at.most(row.on_hand));",
+                  "});",
+                  "pm.test(\"free equals on hand less allocated\", () => {",
+                  "    stock.slice(0, 20).forEach((row) =>",
+                  "        pm.expect(row.free).to.be.closeTo(row.on_hand - row.allocated, 0.001));",
+                  "});",
+                  "",
+                  "const SELL_QTY = 12;",
+                  "const bySku = {};",
+                  "stock.forEach((row) => { bySku[row.sku] = row; });",
+                  "const candidates = JSON.parse(pm.collectionVariables.get(\"candidates\"));",
+                  "const pick = candidates.find((c) => bySku[c.sku] && bySku[c.sku].free >= SELL_QTY);",
+                  "",
+                  "pm.test(\"one candidate has enough free stock to sell\", () =>",
+                  "    pm.expect(pick, \"no candidate with free stock\").to.not.be.undefined);",
+                  "",
+                  "pm.collectionVariables.set(\"sku\", pick.sku);",
+                  "pm.collectionVariables.set(\"vendor\", pick.vendor);",
+                  "pm.collectionVariables.set(\"casePack\", pick.case_pack);",
+                  "pm.collectionVariables.set(\"mrp\", pick.mrp);",
+                  "pm.collectionVariables.set(\"landingPrice\", pick.landing_price);",
+                  "pm.collectionVariables.set(\"hsn\", pick.hsn);",
+                  "pm.collectionVariables.set(\"gstRate\", pick.gst_rate);",
+                  "pm.collectionVariables.set(\"onHandBefore\", bySku[pick.sku].on_hand);",
+                  "pm.collectionVariables.set(\"sellQty\", SELL_QTY);",
+                  "// Two whole cases, because a PO that is not whole cases is refused.",
+                  "pm.collectionVariables.set(\"orderQty\", pick.case_pack * 2);",
+                  "pm.collectionVariables.set(\"shortUnits\", 4);",
+                  "pm.collectionVariables.set(\"acceptedQty\", pick.case_pack * 2 - 4);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/stock",
+            "description": "Free stock decides which candidate the order-to-cash half can actually sell, so the pick happens here and is written to collection variables. Also the one place that checks free equals on hand less allocated."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 P2P",
+      "description": "Procure to pay: PO, idempotent repost, confirmation, ASN, short receipt with a claim, and the three-way match.",
+      "item": [
+        {
+          "name": "Raise a purchase order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const po = pm.response.json();",
+                  "pm.test(\"a PO number comes back in the house format\", () =>",
+                  "    pm.expect(po.po_no).to.match(/^PO\\d{5}$/));",
+                  "pm.test(\"it was created, not matched to an earlier one\", () => {",
+                  "    pm.expect(po.created).to.be.true;",
+                  "    pm.expect(po.status).to.eql(\"open\");",
+                  "    pm.expect(po.lines).to.eql(1);",
+                  "});",
+                  "pm.collectionVariables.set(\"poNo\", po.po_no);",
+                  "pm.collectionVariables.set(\"idempotencyKey\", po.idempotency_key);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/purchase-orders",
+            "description": "The weekly replenishment PO. The idempotency key carries this run's id so a rerun against a live service is a new PO, not a surprise duplicate check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor\": \"{{vendor}}\",\n  \"po_date\": \"{{poDate}}\",\n  \"idempotency_key\": \"postman-{{runId}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{orderQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Repost the same purchase order (idempotency)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 and not an error\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const repost = pm.response.json();",
+                  "pm.test(\"no second PO was created\", () => pm.expect(repost.created).to.be.false);",
+                  "pm.test(\"the same PO number comes back\", () =>",
+                  "    pm.expect(repost.po_no).to.eql(pm.collectionVariables.get(\"poNo\")));",
+                  "pm.test(\"the idempotency key is echoed unchanged\", () =>",
+                  "    pm.expect(repost.idempotency_key)",
+                  "        .to.eql(pm.collectionVariables.get(\"idempotencyKey\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/purchase-orders",
+            "description": "Byte for byte the same request. The weekly job can run twice after a timeout, and the vendor must not receive two POs, so the second call has to return the first PO with created false.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor\": \"{{vendor}}\",\n  \"po_date\": \"{{poDate}}\",\n  \"idempotency_key\": \"postman-{{runId}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{orderQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor confirms the full quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const confirmed = pm.response.json();",
+                  "pm.test(\"the PO is now confirmed\", () => {",
+                  "    pm.expect(confirmed.po_no).to.eql(pm.collectionVariables.get(\"poNo\"));",
+                  "    pm.expect(confirmed.status).to.eql(\"confirmed\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/purchase-orders/{{poNo}}/confirm",
+            "description": "The vendor accepts the order as raised. A confirmation below the ordered quantity is allowed and becomes the new ceiling for the ASN.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"confirmed_qty\": {{orderQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor sends the ASN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const asn = pm.response.json();",
+                  "pm.test(\"the ASN is tied to this PO\", () => {",
+                  "    pm.expect(asn.asn_no).to.match(/^ASN\\d{5}$/);",
+                  "    pm.expect(asn.po_no).to.eql(pm.collectionVariables.get(\"poNo\"));",
+                  "});",
+                  "pm.collectionVariables.set(\"asnNo\", asn.asn_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/asns",
+            "description": "What the vendor says is on the truck. The short is measured against this later, not against the PO, which is why it is worth storing.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"po_no\": \"{{poNo}}\",\n  \"asn_date\": \"{{poDate}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{orderQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Receive the goods short (opens a vendor claim)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Seven working days, the same arithmetic the API uses: weekends do not count.",
+                  "const addWorkingDays = (iso, days) => {",
+                  "    const date = new Date(iso + \"T00:00:00Z\");",
+                  "    while (days > 0) {",
+                  "        date.setUTCDate(date.getUTCDate() + 1);",
+                  "        if (date.getUTCDay() !== 0 && date.getUTCDay() !== 6) { days -= 1; }",
+                  "    }",
+                  "    return date.toISOString().slice(0, 10);",
+                  "};",
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const grn = pm.response.json();",
+                  "const shortUnits = Number(pm.collectionVariables.get(\"shortUnits\"));",
+                  "const accepted = Number(pm.collectionVariables.get(\"acceptedQty\"));",
+                  "const landing = Number(pm.collectionVariables.get(\"landingPrice\"));",
+                  "",
+                  "pm.test(\"only the accepted units go to stock\", () =>",
+                  "    pm.expect(grn.accepted_to_stock).to.eql(accepted));",
+                  "pm.test(\"the short opened exactly one claim\", () =>",
+                  "    pm.expect(grn.claims).to.have.lengthOf(1));",
+                  "",
+                  "const claim = grn.claims[0];",
+                  "pm.test(\"the claim is for the missing units at PO landing price\", () => {",
+                  "    pm.expect(claim.qty).to.eql(shortUnits);",
+                  "    pm.expect(claim.value).to.be.closeTo(shortUnits * landing, 0.01);",
+                  "});",
+                  "pm.test(\"claim_by is seven working days after the GRN\", () => {",
+                  "    const expected = addWorkingDays(pm.collectionVariables.get(\"grnDate\"), 7);",
+                  "    pm.expect(claim.claim_by).to.eql(expected);",
+                  "});",
+                  "pm.collectionVariables.set(\"vendorClaimId\", claim.claim_id);",
+                  "pm.collectionVariables.set(\"grnNo\", grn.grn_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/grns",
+            "description": "Four units of the declared quantity never arrived. Only accepted units reach the stock ledger, and the gap opens a claim that is due seven working days after receipt, which is the window the vendor terms allow.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"po_no\": \"{{poNo}}\",\n  \"grn_date\": \"{{grnDate}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"received_qty\": {{acceptedQty}},\n      \"accepted_qty\": {{acceptedQty}}, \"rejected_qty\": 0 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open vendor claims list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const claims = pm.response.json();",
+                  "const mine = claims.filter(",
+                  "    (c) => c.claim_id === pm.collectionVariables.get(\"vendorClaimId\"));",
+                  "pm.test(\"this run's claim is in the open vendor list\", () =>",
+                  "    pm.expect(mine).to.have.lengthOf(1));",
+                  "pm.test(\"it is raised against this PO and still open\", () => {",
+                  "    pm.expect(mine[0].ref).to.eql(pm.collectionVariables.get(\"poNo\"));",
+                  "    pm.expect(mine[0].status).to.eql(\"open\");",
+                  "    pm.expect(mine[0].side).to.eql(\"vendor\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/claims?side=vendor&status=open",
+            "description": "The claim the GRN just opened has to be findable by the team that chases it, not only in the GRN response."
+          },
+          "response": []
+        },
+        {
+          "name": "Stock ledger took only the accepted units",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "",
+                  "const rows = pm.response.json();",
+                  "pm.test(\"the SKU is in the ledger\", () => pm.expect(rows).to.have.lengthOf(1));",
+                  "pm.test(\"on hand rose by the accepted units only\", () => {",
+                  "    const before = Number(pm.collectionVariables.get(\"onHandBefore\"));",
+                  "    const accepted = Number(pm.collectionVariables.get(\"acceptedQty\"));",
+                  "    pm.expect(rows[0].on_hand).to.be.closeTo(before + accepted, 0.001);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/stock?sku={{sku}}",
+            "description": "On hand must have moved by the accepted quantity and nothing else. If the short had reached the ledger, the next sale order would promise stock that is not in the warehouse."
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor invoice that matches three ways",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The header has to equal the line sum within a rupee, so it is computed, not typed.",
+                  "const total = Number(pm.collectionVariables.get(\"acceptedQty\"))",
+                  "    * Number(pm.collectionVariables.get(\"landingPrice\"));",
+                  "pm.collectionVariables.set(\"matchedTotal\", Math.round(total * 100) / 100);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const invoice = pm.response.json();",
+                  "pm.test(\"the invoice is matched\", () => pm.expect(invoice.status).to.eql(\"matched\"));",
+                  "pm.test(\"no mismatch reasons\", () => pm.expect(invoice.reasons).to.be.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vendor-invoices",
+            "description": "PO price, GRN accepted quantity and the invoice all agree, so this one is cleared for payment.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"po_no\": \"{{poNo}}\",\n  \"invoice_no\": \"VINV-{{runId}}-1\",\n  \"invoice_total\": {{matchedTotal}},\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{acceptedQty}}, \"price\": {{landingPrice}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vendor invoice that is held",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const inflated = Number(pm.collectionVariables.get(\"landingPrice\")) + 25;",
+                  "const total = Number(pm.collectionVariables.get(\"orderQty\")) * inflated;",
+                  "pm.collectionVariables.set(\"inflatedPrice\", Math.round(inflated * 100) / 100);",
+                  "pm.collectionVariables.set(\"heldTotal\", Math.round(total * 100) / 100);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created, the invoice is recorded rather than rejected\", () =>",
+                  "    pm.response.to.have.status(201));",
+                  "",
+                  "const invoice = pm.response.json();",
+                  "pm.test(\"the invoice is held\", () => pm.expect(invoice.status).to.eql(\"held\"));",
+                  "pm.test(\"both legs of the match are named\", () => {",
+                  "    pm.expect(invoice.reasons.length).to.be.at.least(2);",
+                  "    pm.expect(invoice.reasons.join(\" \")).to.include(\"against PO price\");",
+                  "    pm.expect(invoice.reasons.join(\" \")).to.include(\"accepted at GRN\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vendor-invoices",
+            "description": "Same PO, but the vendor billed a higher price and billed the quantity they shipped rather than the quantity we accepted. Both legs of the three-way match fail, so the invoice is held with the reasons, not paid and queried afterwards.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"po_no\": \"{{poNo}}\",\n  \"invoice_no\": \"VINV-{{runId}}-2\",\n  \"invoice_total\": {{heldTotal}},\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{orderQty}}, \"price\": {{inflatedPrice}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 O2C",
+      "description": "Order to cash: customer PO, allocation, invoice, pre-ASN checks, short receipt and payment net of the claim.",
+      "item": [
+        {
+          "name": "Customer raises a PO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const cpo = pm.response.json();",
+                  "pm.test(\"a customer PO number comes back\", () =>",
+                  "    pm.expect(cpo.cpo_no).to.match(/^CPO\\d{5}$/));",
+                  "pm.test(\"it carries an expiry date and one line\", () => {",
+                  "    pm.expect(cpo.expiry_date).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "    pm.expect(cpo.lines).to.eql(1);",
+                  "});",
+                  "pm.collectionVariables.set(\"cpoNo\", cpo.cpo_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/customer-pos",
+            "description": "The buyer's PO. Its landing price is the only price the invoice may carry, and its MRP has to agree with the item master or the pre-ASN checks stop the shipment later.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": \"Quick commerce buyer\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{sellQty}},\n      \"landing_price\": {{landingPrice}}, \"mrp\": {{mrp}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sale order allocates free stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const so = pm.response.json();",
+                  "pm.test(\"the sale order is allocated against this customer PO\", () => {",
+                  "    pm.expect(so.so_no).to.match(/^SO\\d{5}$/);",
+                  "    pm.expect(so.cpo_no).to.eql(pm.collectionVariables.get(\"cpoNo\"));",
+                  "    pm.expect(so.status).to.eql(\"allocated\");",
+                  "});",
+                  "pm.test(\"the price came from the customer PO\", () =>",
+                  "    pm.expect(so.lines[0].price)",
+                  "        .to.be.closeTo(Number(pm.collectionVariables.get(\"landingPrice\")), 0.001));",
+                  "pm.collectionVariables.set(\"soNo\", so.so_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sale-orders",
+            "description": "Allocation prices itself from the customer PO, not from the item master, because the buyer pays what their PO says.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cpo_no\": \"{{cpoNo}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{sellQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invoice the sale order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const invoice = pm.response.json();",
+                  "const expected = Number(pm.collectionVariables.get(\"sellQty\"))",
+                  "    * Number(pm.collectionVariables.get(\"landingPrice\"));",
+                  "pm.test(\"the invoice belongs to this sale order\", () => {",
+                  "    pm.expect(invoice.invoice_no).to.match(/^CINV\\d{5}$/);",
+                  "    pm.expect(invoice.so_no).to.eql(pm.collectionVariables.get(\"soNo\"));",
+                  "});",
+                  "pm.test(\"the total is quantity times the PO price\", () =>",
+                  "    pm.expect(invoice.invoice_total).to.be.closeTo(Math.round(expected * 100) / 100,",
+                  "                                                   0.01));",
+                  "pm.collectionVariables.set(\"invoiceNo\", invoice.invoice_no);",
+                  "pm.collectionVariables.set(\"invoiceTotal\", invoice.invoice_total);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/sale-orders/{{soNo}}/invoice",
+            "description": "Invoices exactly what was allocated. The total is checked against quantity times price here, because a header that does not equal its lines is the failure that stops an ASN at the buyer's gate."
+          },
+          "response": []
+        },
+        {
+          "name": "Customer ASN passes checks C1 to C8",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const asn = pm.response.json();",
+                  "pm.test(\"the checks passed\", () => pm.expect(asn.checks).to.eql(\"PASS\"));",
+                  "pm.test(\"the ASN is tied to this invoice\", () => {",
+                  "    pm.expect(asn.asn_no).to.match(/^CASN\\d{5}$/);",
+                  "    pm.expect(asn.invoice_no).to.eql(pm.collectionVariables.get(\"invoiceNo\"));",
+                  "});",
+                  "pm.collectionVariables.set(\"customerAsnNo\", asn.asn_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/customer-asns",
+            "description": "The pre-ASN gate from project 4. All eight checks pass, so the shipment is declared to the buyer.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoice_no\": \"{{invoiceNo}}\",\n  \"asn_date\": \"{{grnDate}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buyer receives short (opens a customer claim)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const shortUnits = 2;",
+                  "pm.collectionVariables.set(\"customerShortUnits\", shortUnits);",
+                  "pm.collectionVariables.set(\"customerAcceptedQty\",",
+                  "    Number(pm.collectionVariables.get(\"sellQty\")) - shortUnits);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Seven working days, the same arithmetic the API uses: weekends do not count.",
+                  "const addWorkingDays = (iso, days) => {",
+                  "    const date = new Date(iso + \"T00:00:00Z\");",
+                  "    while (days > 0) {",
+                  "        date.setUTCDate(date.getUTCDate() + 1);",
+                  "        if (date.getUTCDay() !== 0 && date.getUTCDay() !== 6) { days -= 1; }",
+                  "    }",
+                  "    return date.toISOString().slice(0, 10);",
+                  "};",
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const grn = pm.response.json();",
+                  "const shortUnits = Number(pm.collectionVariables.get(\"customerShortUnits\"));",
+                  "const landing = Number(pm.collectionVariables.get(\"landingPrice\"));",
+                  "",
+                  "pm.test(\"one customer claim was opened\", () =>",
+                  "    pm.expect(grn.claims).to.have.lengthOf(1));",
+                  "pm.test(\"nothing was logged as a data gap\", () =>",
+                  "    pm.expect(grn.data_gaps).to.be.empty);",
+                  "",
+                  "const claim = grn.claims[0];",
+                  "pm.test(\"the claim is the shortfall at invoice price\", () => {",
+                  "    pm.expect(claim.qty).to.eql(shortUnits);",
+                  "    pm.expect(claim.value).to.be.closeTo(shortUnits * landing, 0.01);",
+                  "});",
+                  "pm.test(\"claim_by is seven working days after the receipt\", () =>",
+                  "    pm.expect(claim.claim_by)",
+                  "        .to.eql(addWorkingDays(pm.collectionVariables.get(\"grnDate\"), 7)));",
+                  "pm.collectionVariables.set(\"customerClaimValue\", claim.value);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/customer-grns",
+            "description": "The buyer accepts two units fewer than invoiced. That is a deduction they will take off the payment, so it is recorded as an accepted claim with the same seven working day clock.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"asn_no\": \"{{customerAsnNo}}\",\n  \"grn_date\": \"{{grnDate}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"accepted_qty\": {{customerAcceptedQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payment nets the accepted claim",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "",
+                  "const payment = pm.response.json();",
+                  "const invoiced = Number(pm.collectionVariables.get(\"invoiceTotal\"));",
+                  "const claimed = Number(pm.collectionVariables.get(\"customerClaimValue\"));",
+                  "",
+                  "pm.test(\"the invoiced value matches the invoice raised earlier\", () =>",
+                  "    pm.expect(payment.invoiced).to.be.closeTo(invoiced, 0.01));",
+                  "pm.test(\"the deduction is the accepted claim\", () =>",
+                  "    pm.expect(payment.claims_deducted).to.be.closeTo(claimed, 0.01));",
+                  "pm.test(\"cash applied is invoiced less accepted claims\", () =>",
+                  "    pm.expect(payment.cash_applied).to.be.closeTo(invoiced - claimed, 0.01));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments",
+            "description": "Cash applied is the invoiced value less the claims the buyer has accepted. This is the number that has to tie back when the remittance lands, and the reason the claim is recorded at receipt rather than argued later.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cpo_no\": \"{{cpoNo}}\",\n  \"paid_on\": \"{{grnDate}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Negative cases",
+      "description": "What the service refuses. Each one is a loss the refusal prevents.",
+      "item": [
+        {
+          "name": "SKU with a landing price above MRP is refused (R8)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A wrong check digit would trip R3 and hide the rule under test, so the EAN is",
+                  "// built properly: weights 1 and 3 across the first twelve digits.",
+                  "const first12 = (\"890\" + String(pm.collectionVariables.get(\"runId\"))).slice(0, 12);",
+                  "const weighted = first12.split(\"\").reduce(",
+                  "    (sum, digit, i) => sum + Number(digit) * (i % 2 === 0 ? 1 : 3), 0);",
+                  "pm.collectionVariables.set(\"r8Ean\", first12 + String((10 - weighted % 10) % 10));",
+                  "pm.collectionVariables.set(\"r8Sku\", \"SKU-R8-\" + pm.collectionVariables.get(\"runId\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422 and the SKU is not written\", () => pm.response.to.have.status(422));",
+                  "",
+                  "const detail = pm.response.json().detail;",
+                  "pm.test(\"the refusal says it came from the master data rules\", () =>",
+                  "    pm.expect(detail.error).to.include(\"master data rules\"));",
+                  "",
+                  "const codes = detail.violations.map((v) => v.rule);",
+                  "pm.test(\"rule R8 is in the body\", () => pm.expect(codes).to.include(\"R8\"));",
+                  "pm.test(\"R8 is the only rule that fired\", () => pm.expect(codes).to.eql([\"R8\"]));",
+                  "",
+                  "const r8 = detail.violations.find((v) => v.rule === \"R8\");",
+                  "pm.test(\"the rule text and the numbers are reported back\", () => {",
+                  "    pm.expect(r8.rule_text).to.include(\"MRP\");",
+                  "    pm.expect(r8.found).to.include(\"150\");",
+                  "    pm.expect(r8.expected).to.include(\"at or below MRP\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/skus",
+            "description": "Everything else on this SKU is valid, including a real EAN-13 check digit and a GST rate that matches its HSN, so R8 is the only rule that can fire. A SKU written with a landing price above MRP would sell at a loss on every unit and nothing downstream would notice.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"{{r8Sku}}\",\n  \"brand\": \"Collection test brand\",\n  \"category\": \"Toys\",\n  \"title\": \"Landing price above MRP, refused on purpose\",\n  \"ean\": \"{{r8Ean}}\",\n  \"hsn\": \"{{hsn}}\",\n  \"gst_rate\": {{gstRate}},\n  \"mrp\": 100.0,\n  \"landing_price\": 150.0,\n  \"selling_price\": 95.0,\n  \"length_cm\": 10.0,\n  \"width_cm\": 10.0,\n  \"height_cm\": 10.0,\n  \"weight_g\": 500.0,\n  \"case_pack\": 6,\n  \"vendor\": \"{{vendor}}\",\n  \"brand_owner\": \"Collection test owner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Confirmation above the ordered quantity is refused",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"tooMuchQty\",",
+                  "    Number(pm.collectionVariables.get(\"orderQty\")) + 5);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422 Unprocessable\", () => pm.response.to.have.status(422));",
+                  "",
+                  "const detail = pm.response.json().detail;",
+                  "pm.test(\"the message names the ordered quantity it was measured against\", () => {",
+                  "    pm.expect(detail.error).to.include(\"is above ordered\");",
+                  "    pm.expect(detail.error).to.include(pm.collectionVariables.get(\"sku\"));",
+                  "});",
+                  "pm.test(\"it says what would have been acceptable\", () =>",
+                  "    pm.expect(detail.expected).to.include(\"or less\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/purchase-orders/{{poNo}}/confirm",
+            "description": "A vendor may confirm less than was ordered, never more. If this went through, the extra units would arrive, be received and be invoiced with no PO behind them.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"confirmed_qty\": {{tooMuchQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ASN above the PO open quantity is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422 Unprocessable\", () => pm.response.to.have.status(422));",
+                  "",
+                  "const detail = pm.response.json().detail;",
+                  "pm.test(\"the refusal is about the open quantity on the PO\", () =>",
+                  "    pm.expect(detail.error).to.include(\"above the PO open qty\"));",
+                  "pm.test(\"the open quantity it allows is stated\", () =>",
+                  "    pm.expect(detail.expected).to.include(\"or less\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/asns",
+            "description": "This PO is fully shipped, so nothing is open on it. Any further ASN has to be refused, otherwise a vendor could ship the same PO twice.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"po_no\": \"{{poNo}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{orderQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Part case quantity is refused",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// One unit over a single case, so the only thing wrong is the case multiple.",
+                  "pm.collectionVariables.set(\"partCaseQty\",",
+                  "    Number(pm.collectionVariables.get(\"casePack\")) + 1);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422 Unprocessable\", () => pm.response.to.have.status(422));",
+                  "",
+                  "const detail = pm.response.json().detail;",
+                  "pm.test(\"the message names the case pack\", () => {",
+                  "    pm.expect(detail.error).to.include(\"not whole cases of\");",
+                  "    pm.expect(detail.expected).to.include(\"a multiple of \"",
+                  "        + pm.collectionVariables.get(\"casePack\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/purchase-orders",
+            "description": "Vendors here ship whole cases. A part case order is refused at the door rather than argued about at the receipt bay.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor\": \"{{vendor}}\",\n  \"po_date\": \"{{poDate}}\",\n  \"idempotency_key\": \"postman-{{runId}}-partcase\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{partCaseQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Customer PO far above anything in stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created, an oversized customer PO is allowed\", () =>",
+                  "    pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"bigCpoNo\", pm.response.json().cpo_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/customer-pos",
+            "description": "Setup for the next request. A buyer may order more than we hold, that is their right; the refusal belongs at allocation, not here.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": \"Free stock test buyer\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": 999999,\n      \"landing_price\": {{landingPrice}}, \"mrp\": {{mrp}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sale order above free stock is refused",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"422 Unprocessable\", () => pm.response.to.have.status(422));",
+                  "",
+                  "const detail = pm.response.json().detail;",
+                  "pm.test(\"the message says how much is free\", () => {",
+                  "    pm.expect(detail.error).to.include(\"is free\");",
+                  "    pm.expect(detail.free_stock).to.be.a(\"number\");",
+                  "});",
+                  "pm.test(\"free stock is below what was asked for\", () =>",
+                  "    pm.expect(detail.free_stock).to.be.below(999999));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sale-orders",
+            "description": "Allocation never takes free stock below zero. Promising stock we do not hold is how a buyer gets a short delivery and we get the claim.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cpo_no\": \"{{bigCpoNo}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": 999999 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Customer PO with a revised price on a second line",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// The revision has to clear the Rs 0.50 tolerance and stay at or below MRP.",
+                  "const landing = Number(pm.collectionVariables.get(\"landingPrice\"));",
+                  "const mrp = Number(pm.collectionVariables.get(\"mrp\"));",
+                  "const revised = Math.min(landing + 25, mrp);",
+                  "pm.collectionVariables.set(\"revisedPrice\", Math.round(revised * 100) / 100);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"the revision clears the price tolerance\", () =>",
+                  "    pm.expect(Number(pm.collectionVariables.get(\"revisedPrice\"))",
+                  "        - Number(pm.collectionVariables.get(\"landingPrice\"))).to.be.above(0.5));",
+                  "pm.test(\"both lines were accepted\", () =>",
+                  "    pm.expect(pm.response.json().lines).to.eql(2));",
+                  "pm.collectionVariables.set(\"c1CpoNo\", pm.response.json().cpo_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/customer-pos",
+            "description": "Setup for the C1 refusal. The buyer amends their PO by appending the same SKU at a higher landing price instead of editing the first line, which is how a revision usually arrives in practice. The invoice will be cut against the original line.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": \"Price revision buyer\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{sellQty}},\n      \"landing_price\": {{landingPrice}}, \"mrp\": {{mrp}} },\n    { \"sku\": \"{{sku}}\", \"qty\": {{sellQty}},\n      \"landing_price\": {{revisedPrice}}, \"mrp\": {{mrp}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sale order on the revised customer PO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"it priced from the original line, not the revision\", () =>",
+                  "    pm.expect(pm.response.json().lines[0].price)",
+                  "        .to.be.closeTo(Number(pm.collectionVariables.get(\"landingPrice\")), 0.001));",
+                  "pm.collectionVariables.set(\"c1SoNo\", pm.response.json().so_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sale-orders",
+            "description": "Prices from the original line, which is exactly the stale price the pre-ASN check is there to catch.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cpo_no\": \"{{c1CpoNo}}\",\n  \"lines\": [\n    { \"sku\": \"{{sku}}\", \"qty\": {{sellQty}} }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invoice the stale price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"c1InvoiceNo\", pm.response.json().invoice_no);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/sale-orders/{{c1SoNo}}/invoice",
+            "description": "The invoice carries the price the sale order was allocated at."
+          },
+          "response": []
+        },
+        {
+          "name": "Customer ASN refused with check C1 and a fix",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rupees = (value) => Number(value).toLocaleString(\"en-US\", {",
+                  "    minimumFractionDigits: 2, maximumFractionDigits: 2 });",
+                  "pm.test(\"422 and no ASN is created\", () => pm.response.to.have.status(422));",
+                  "",
+                  "const detail = pm.response.json().detail;",
+                  "pm.test(\"the refusal points at the customer PO\", () =>",
+                  "    pm.expect(detail.error).to.include(\"does not match the customer PO\"));",
+                  "",
+                  "const codes = detail.failed_checks.map((f) => f.check);",
+                  "pm.test(\"check C1 is in the body\", () => pm.expect(codes).to.include(\"C1\"));",
+                  "",
+                  "const c1 = detail.failed_checks.find((f) => f.check === \"C1\");",
+                  "pm.test(\"C1 is reported against this run's SKU\", () =>",
+                  "    pm.expect(c1.sku).to.eql(pm.collectionVariables.get(\"sku\")));",
+                  "pm.test(\"it shows the invoice price and the price the PO now carries\", () => {",
+                  "    pm.expect(c1.invoice_value)",
+                  "        .to.eql(rupees(pm.collectionVariables.get(\"landingPrice\")));",
+                  "    pm.expect(c1.expected_value)",
+                  "        .to.eql(rupees(pm.collectionVariables.get(\"revisedPrice\")));",
+                  "});",
+                  "pm.test(\"suggested_fix is not empty and names the action\", () => {",
+                  "    pm.expect(c1.suggested_fix).to.be.a(\"string\").and.to.not.be.empty;",
+                  "    pm.expect(c1.suggested_fix).to.include(\"landing price\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/customer-asns",
+            "description": "The invoice price no longer matches the customer PO, so the ASN is stopped before it leaves and the body says what to change. A refusal here is a phone call to the buyer; the same invoice going out is a rejected delivery and a debit note.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoice_no\": \"{{c1InvoiceNo}}\",\n  \"asn_date\": \"{{grnDate}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "description": "Overridden by the environment file."
+    },
+    {
+      "key": "poDate",
+      "value": "2026-11-30",
+      "description": "The as-of Monday the whole data pack is built around."
+    },
+    {
+      "key": "grnDate",
+      "value": "2026-11-30",
+      "description": "Receipt date. A Monday, so seven working days is nine calendar days and the claim window is easy to read."
+    }
+  ]
+}

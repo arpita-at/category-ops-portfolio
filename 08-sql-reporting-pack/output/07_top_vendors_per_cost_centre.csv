@@ -1,0 +1,22 @@
+cost_centre_name,owner,rank_in_cost_centre,vendor_name,spend_category,txn_count,spend_rs,pct_of_cost_centre_spend,vendors_used,concentration_note
+Finance & Accounts,Ritu Sharma,1,Internal Payroll,Personnel,36,16671600.0,52.7,9,Over half the cost centre sits with one vendor
+Finance & Accounts,Ritu Sharma,2,Narang & Associates,Professional Fees,14,4443442.66,14.1,9,
+Finance & Accounts,Ritu Sharma,3,Keystone Advisory,Professional Fees,12,3743043.14,11.8,9,
+Human Resources,Fatima Shaikh,1,Internal Payroll,Personnel,36,10482900.0,58.8,9,Over half the cost centre sits with one vendor
+Human Resources,Fatima Shaikh,2,Narang & Associates,Professional Fees,15,1802693.25,10.1,9,
+Human Resources,Fatima Shaikh,3,Keystone Advisory,Professional Fees,12,1576418.07,8.8,9,
+Information Technology,Arun Pillai,1,Internal Payroll,Personnel,36,22410300.0,36.8,11,
+Information Technology,Arun Pillai,2,Helix Software Ltd,Software,15,11835710.28,19.4,11,
+Information Technology,Arun Pillai,3,Cloudspan Technologies,Software,12,9660357.17,15.9,11,
+Plant Operations,Satish Kulkarni,1,Internal Payroll,Personnel,36,53370400.0,38.5,13,
+Plant Operations,Satish Kulkarni,2,Karnataka Power Supply Co,Utilities,12,36852699.94,26.6,13,
+Plant Operations,Satish Kulkarni,3,Shramik Manpower Services,Contract Labour,20,15360043.29,11.1,13,
+Product Development,Joseph Thomas,1,Internal Payroll,Personnel,36,18818700.0,53.6,11,Over half the cost centre sits with one vendor
+Product Development,Joseph Thomas,2,Narang & Associates,Professional Fees,20,3971562.81,11.3,11,
+Product Development,Joseph Thomas,3,Keystone Advisory,Professional Fees,12,2794636.54,8.0,11,
+Sales & Marketing,Nikhil Rao,1,Mango Tree Media,Advertising,16,30037655.5,28.8,12,
+Sales & Marketing,Nikhil Rao,2,Verve Digital,Advertising,12,26864053.67,25.7,12,
+Sales & Marketing,Nikhil Rao,3,Internal Payroll,Personnel,36,23369400.0,22.4,12,
+Supply Chain,Devika Menon,1,Bluewave Logistics,Freight,36,38871969.5,22.3,14,
+Supply Chain,Devika Menon,2,Konkan Carriers,Freight,36,35132181.0,20.2,14,
+Supply Chain,Devika Menon,3,Deccan Roadways,Freight,36,28727605.5,16.5,14,

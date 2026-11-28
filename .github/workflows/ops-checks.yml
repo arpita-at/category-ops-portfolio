@@ -51,6 +51,37 @@ jobs:
         working-directory: 06-auto-replenishment
         run: python jobs/run_day.py
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install -g newman
+
+      - name: Auto-replenishment API tests (Postman collection)
+        working-directory: 06-auto-replenishment
+        run: |
+          # Output goes to a file, or the background process holds the step open.
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 > uvicorn.log 2>&1 &
+          # /health is the only honest readiness signal: it reads the database the
+          # collection is about to write to, so a 200 means seeding finished too.
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/health > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8000/health || { cat uvicorn.log; exit 1; }
+          newman run postman/category-ops-api.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            || { echo "--- uvicorn log ---"; cat uvicorn.log; exit 1; }
+
+      - name: Budget variance workbook
+        working-directory: 07-budget-variance-analysis
+        run: |
+          python build_workbook.py
+          python verify_workbook.py
+
+      - name: SQL reporting pack
+        working-directory: 08-sql-reporting-pack
+        run: python run_queries.py
+
       - uses: actions/upload-artifact@v4
         with:
           name: ops-reports
@@ -60,3 +91,5 @@ jobs:
             05-weekly-ops-digest/output/
             01-po-to-grn-tracker/PO_to_GRN_Tracker.xlsx
             03-shortfall-planner/Shortfall_Planner.xlsx
+            07-budget-variance-analysis/Budget_Variance_Analysis.xlsx
+            08-sql-reporting-pack/output/

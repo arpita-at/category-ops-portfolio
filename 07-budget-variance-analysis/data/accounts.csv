@@ -1,0 +1,11 @@
+account,account_name,account_group,cost_type,uom
+6010,Salaries & Wages,Personnel,Fixed,employee-month
+6020,Contract Labour,Personnel,Variable,man-day
+6100,Freight & Logistics,Logistics,Variable,tonne
+6110,Warehousing,Logistics,Variable,pallet-month
+6200,Advertising & Promotions,Marketing,Variable,insertion
+6300,Travel & Conveyance,Overheads,Variable,trip
+6400,Professional Fees,Overheads,Fixed,consultant-day
+6500,Software Subscriptions,Overheads,Fixed,licence-month
+6600,Repairs & Maintenance,Overheads,Variable,job
+6700,Power & Utilities,Overheads,Variable,kWh

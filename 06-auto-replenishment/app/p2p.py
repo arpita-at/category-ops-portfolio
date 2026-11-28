@@ -329,6 +329,16 @@ def create_vendor_invoice(payload: VendorInvoiceIn, conn=Depends(get_conn)):
     return {"invoice_no": payload.invoice_no, "status": status, "reasons": reasons}
 
 
+@router.get("/skus")
+def list_skus(vendor: str | None = None, limit: int = Query(50, ge=1, le=1000),
+              conn=Depends(get_conn)):
+    """Read the master. Without this a caller can write a SKU but never look one up,
+    so the Postman collection would have to hardcode SKU codes to test anything."""
+    sql = "SELECT * FROM skus" + (" WHERE vendor = ?" if vendor else "")
+    args = (vendor, limit) if vendor else (limit,)
+    return [dict(r) for r in conn.execute(sql + " ORDER BY sku LIMIT ?", args)]
+
+
 @router.get("/stock")
 def get_stock(sku: str | None = None, conn=Depends(get_conn)):
     sql = ("SELECT sku, SUM(qty_delta) AS on_hand FROM stock_ledger "

@@ -1,0 +1,8 @@
+cost_centre_name,function,owner,fy_budget_rs,ytd_actual_rs,pct_budget_consumed,pct_year_elapsed,pace_gap_pts,fy_run_rate_rs,run_rate_variance_rs,pace,budget_peak_to_average,seasonality
+Plant Operations,Operations,Satish Kulkarni,126042800.0,103437156.97,82.1,75.0,7.1,137916209.29,11873409.29,Spending ahead of the calendar,1.06,Roughly even budget
+Information Technology,Corporate,Arun Pillai,55459600.0,44556656.54,80.3,75.0,5.3,59408875.39,3949275.39,Spending ahead of the calendar,1.01,Roughly even budget
+Supply Chain,Operations,Devika Menon,160852400.0,125150715.05,77.8,75.0,2.8,166867620.07,6015220.07,Spending ahead of the calendar,1.16,Roughly even budget
+Finance & Accounts,Corporate,Ritu Sharma,31075200.0,23434172.76,75.4,75.0,0.4,31245563.68,170363.68,On pace,1.01,Roughly even budget
+Human Resources,Corporate,Fatima Shaikh,17938800.0,13295501.68,74.1,75.0,-0.9,17727335.57,-211464.43,On pace,1.01,Roughly even budget
+Sales & Marketing,Commercial,Nikhil Rao,98632800.0,72159121.4,73.2,75.0,-1.8,96212161.87,-2420638.13,On pace,1.46,"Seasonal budget, read the pace with care"
+Product Development,Commercial,Joseph Thomas,37152400.0,26340455.93,70.9,75.0,-4.1,35120607.91,-2031792.09,Spending behind the calendar,1.01,Roughly even budget

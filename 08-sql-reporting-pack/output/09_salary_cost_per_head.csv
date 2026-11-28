@@ -1,0 +1,85 @@
+cost_centre_name,owner,month,heads,payroll_rs,cost_per_head_rs,prior_heads,prior_cost_per_head_rs,change_rs,headcount_effect_rs,rate_effect_rs,check_must_be_zero
+Finance & Accounts,Ritu Sharma,2026-01,14.0,1320000.0,94285.71,,,,,,
+Finance & Accounts,Ritu Sharma,2026-02,14.0,1320000.0,94285.71,14.0,94285.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-03,14.0,1320000.0,94285.71,14.0,94285.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-04,14.0,1412400.0,100885.71,14.0,94285.71,92400.0,0.0,92400.0,0.0
+Finance & Accounts,Ritu Sharma,2026-05,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-06,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-07,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-08,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-09,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-10,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-11,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Finance & Accounts,Ritu Sharma,2026-12,14.0,1412400.0,100885.71,14.0,100885.71,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-01,9.0,830000.0,92222.22,,,,,,
+Human Resources,Fatima Shaikh,2026-02,9.0,830000.0,92222.22,9.0,92222.22,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-03,9.0,830000.0,92222.22,9.0,92222.22,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-04,9.0,888100.0,98677.78,9.0,92222.22,58100.0,0.0,58100.0,0.0
+Human Resources,Fatima Shaikh,2026-05,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-06,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-07,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-08,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-09,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-10,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-11,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Human Resources,Fatima Shaikh,2026-12,9.0,888100.0,98677.78,9.0,98677.78,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-01,18.0,1660000.0,92222.22,,,,,,
+Information Technology,Arun Pillai,2026-02,18.0,1660000.0,92222.22,18.0,92222.22,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-03,18.0,1660000.0,92222.22,18.0,92222.22,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-04,18.0,1776200.0,98677.78,18.0,92222.22,116200.0,0.0,116200.0,0.0
+Information Technology,Arun Pillai,2026-05,18.0,1776200.0,98677.78,18.0,98677.78,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-06,18.0,1776200.0,98677.78,18.0,98677.78,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-07,21.0,2016950.0,96045.24,18.0,98677.78,240750.0,296033.33,-55283.33,-0.0
+Information Technology,Arun Pillai,2026-08,21.0,2016950.0,96045.24,21.0,96045.24,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-09,21.0,2016950.0,96045.24,21.0,96045.24,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-10,21.0,2016950.0,96045.24,21.0,96045.24,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-11,21.0,2016950.0,96045.24,21.0,96045.24,0.0,0.0,0.0,0.0
+Information Technology,Arun Pillai,2026-12,21.0,2016950.0,96045.24,21.0,96045.24,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-01,53.0,3980000.0,75094.34,,,,,,
+Plant Operations,Satish Kulkarni,2026-02,53.0,3980000.0,75094.34,53.0,75094.34,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-03,53.0,3980000.0,75094.34,53.0,75094.34,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-04,53.0,4258600.0,80350.94,53.0,75094.34,278600.0,0.0,278600.0,0.0
+Plant Operations,Satish Kulkarni,2026-05,57.0,4558200.0,79968.42,53.0,80350.94,299600.0,321403.77,-21803.77,-0.0
+Plant Operations,Satish Kulkarni,2026-06,57.0,4558200.0,79968.42,57.0,79968.42,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-07,57.0,4558200.0,79968.42,57.0,79968.42,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-08,57.0,4558200.0,79968.42,57.0,79968.42,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-09,60.0,4734750.0,78912.5,57.0,79968.42,176550.0,239905.26,-63355.26,0.0
+Plant Operations,Satish Kulkarni,2026-10,60.0,4734750.0,78912.5,60.0,78912.5,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-11,60.0,4734750.0,78912.5,60.0,78912.5,0.0,0.0,0.0,0.0
+Plant Operations,Satish Kulkarni,2026-12,60.0,4734750.0,78912.5,60.0,78912.5,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-01,16.0,1490000.0,93125.0,,,,,,
+Product Development,Joseph Thomas,2026-02,16.0,1490000.0,93125.0,16.0,93125.0,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-03,16.0,1490000.0,93125.0,16.0,93125.0,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-04,16.0,1594300.0,99643.75,16.0,93125.0,104300.0,0.0,104300.0,0.0
+Product Development,Joseph Thomas,2026-05,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-06,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-07,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-08,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-09,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-10,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-11,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Product Development,Joseph Thomas,2026-12,16.0,1594300.0,99643.75,16.0,99643.75,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-01,18.0,1755000.0,97500.0,,,,,,
+Sales & Marketing,Nikhil Rao,2026-02,18.0,1755000.0,97500.0,18.0,97500.0,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-03,18.0,1755000.0,97500.0,18.0,97500.0,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-04,18.0,1877850.0,104325.0,18.0,97500.0,122850.0,0.0,122850.0,0.0
+Sales & Marketing,Nikhil Rao,2026-05,18.0,1877850.0,104325.0,18.0,104325.0,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-06,18.0,1877850.0,104325.0,18.0,104325.0,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-07,18.0,1877850.0,104325.0,18.0,104325.0,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-08,21.0,2118600.0,100885.71,18.0,104325.0,240750.0,312975.0,-72225.0,0.0
+Sales & Marketing,Nikhil Rao,2026-09,21.0,2118600.0,100885.71,21.0,100885.71,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-10,21.0,2118600.0,100885.71,21.0,100885.71,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-11,21.0,2118600.0,100885.71,21.0,100885.71,0.0,0.0,0.0,0.0
+Sales & Marketing,Nikhil Rao,2026-12,21.0,2118600.0,100885.71,21.0,100885.71,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-01,27.0,2215000.0,82037.04,,,,,,
+Supply Chain,Devika Menon,2026-02,27.0,2215000.0,82037.04,27.0,82037.04,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-03,27.0,2215000.0,82037.04,27.0,82037.04,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-04,28.0,2428900.0,86746.43,27.0,82037.04,213900.0,82037.04,131862.96,-0.0
+Supply Chain,Devika Menon,2026-05,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-06,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-07,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-08,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-09,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-10,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-11,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0
+Supply Chain,Devika Menon,2026-12,28.0,2428900.0,86746.43,28.0,86746.43,0.0,0.0,0.0,0.0

@@ -1,0 +1,24 @@
+rank_by_spend,vendor_name,spend_category,payment_terms_days,txn_count,spend_rs,pct_of_spend,cumulative_pct,pareto_band,pct_of_vendor_count
+1,Internal Payroll,Personnel,0,252,173628400.0,30.86,30.9,Leading 80%,4.3
+2,Bluewave Logistics,Freight,45,36,38871969.5,6.91,37.8,Leading 80%,8.7
+3,Karnataka Power Supply Co,Utilities,15,12,36852699.94,6.55,44.3,Leading 80%,13.0
+4,Konkan Carriers,Freight,30,36,35132181.0,6.24,50.6,Leading 80%,17.4
+5,Mango Tree Media,Advertising,60,16,30037655.5,5.34,55.9,Leading 80%,21.7
+6,Deccan Roadways,Freight,30,36,28727605.5,5.11,61.0,Leading 80%,26.1
+7,Verve Digital,Advertising,30,12,26864053.67,4.77,65.8,Leading 80%,30.4
+8,Shramik Manpower Services,Contract Labour,30,41,19237839.78,3.42,69.2,Leading 80%,34.8
+9,Helix Software Ltd,Software,30,104,17432107.53,3.1,72.3,Leading 80%,39.1
+10,Narang & Associates,Professional Fees,30,81,15615789.65,2.78,75.1,Leading 80%,43.5
+11,Shrivatsa Warehousing,Warehousing,30,37,15411633.7,2.74,77.8,Leading 80%,47.8
+12,Cloudspan Technologies,Software,45,84,14420856.81,2.56,80.4,Leading 80%,52.2
+13,Eastline Transport,Freight,60,36,13976065.5,2.48,82.9,Long tail,56.5
+14,Oasis Facility Partners,Contract Labour,45,33,13606503.34,2.42,85.3,Long tail,60.9
+15,Keystone Advisory,Professional Fees,45,60,12554815.56,2.23,87.5,Long tail,65.2
+16,Starlight Outdoor,Advertising,45,8,12353767.45,2.2,89.7,Long tail,69.6
+17,PortSide Storage,Warehousing,45,27,11163535.11,1.98,91.7,Long tail,73.9
+18,Dynamo Engineering,Repairs,45,55,8954067.48,1.59,93.3,Long tail,78.3
+19,Sunrise Electricals,Repairs,30,47,7958372.22,1.41,94.7,Long tail,82.6
+20,Trailblaze Travel Desk,Travel,15,137,7782241.1,1.38,96.1,Long tail,87.0
+21,Quanta Analytics,Software,30,57,7711304.78,1.37,97.5,Long tail,91.3
+22,Pivot Legal,Professional Fees,30,40,7254041.67,1.29,98.7,Long tail,95.7
+23,Indigo Blue Hotels,Travel,30,111,7089220.62,1.26,100.0,Long tail,100.0

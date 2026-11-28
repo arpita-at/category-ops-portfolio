@@ -1,0 +1,5 @@
+account_group,h1_spend_rs,h2_spend_rs,h1_txns,h2_txns,h1_share_pct,h2_share_pct,share_shift_pts,h2_growth_pct,absolute_change_rs,direction
+Marketing,27395103.84,41860372.78,18,18,10.6,13.8,3.3,52.8,14465268.94,Grew and took share
+Logistics,62756302.8,80526687.51,102,106,24.2,26.6,2.4,28.3,17770384.71,Grew and took share
+Personnel,98715504.72,107757238.4,161,165,38.0,35.6,-2.5,9.2,9041733.68,Grew but lost share
+Overheads,70773633.97,72851883.39,385,403,27.3,24.0,-3.2,2.9,2078249.42,Grew but lost share

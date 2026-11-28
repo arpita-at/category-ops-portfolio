@@ -1,0 +1,8 @@
+cost_centre,cost_centre_name,function,owner,region
+CC100,Sales & Marketing,Commercial,Nikhil Rao,West
+CC200,Supply Chain,Operations,Devika Menon,West
+CC300,Plant Operations,Operations,Satish Kulkarni,South
+CC400,Finance & Accounts,Corporate,Ritu Sharma,West
+CC500,Information Technology,Corporate,Arun Pillai,South
+CC600,Human Resources,Corporate,Fatima Shaikh,West
+CC700,Product Development,Commercial,Joseph Thomas,South

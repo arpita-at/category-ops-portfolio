@@ -1,0 +1,49 @@
+carrier,lane_hub,month,tonnes,rate_per_tonne_rs,freight_rs,change_rs,volume_effect_rs,rate_effect_rs,cumulative_rate_effect_rs,larger_effect,event
+Bluewave Logistics,Delhi,2026-01,1020.0,2450.0,2499000.0,,,,0.0,Opening month,Opening month
+Bluewave Logistics,Delhi,2026-02,1020.0,2450.0,2499000.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Bluewave Logistics,Delhi,2026-03,1133.0,2450.0,2775850.0,276850.0,276850.0,0.0,0.0,Volume led,Tonnage moved
+Bluewave Logistics,Delhi,2026-04,1133.0,2450.0,2775850.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Bluewave Logistics,Delhi,2026-05,1133.0,2450.0,2775850.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Bluewave Logistics,Delhi,2026-06,1076.0,2450.0,2636200.0,-139650.0,-139650.0,0.0,0.0,Volume led,Tonnage moved
+Bluewave Logistics,Delhi,2026-07,1271.0,2670.5,3394205.5,758005.5,477750.0,280255.5,280255.5,Volume led,"Rate step landed this month, it repeats from here"
+Bluewave Logistics,Delhi,2026-08,1398.0,2670.5,3733359.0,339153.5,339153.5,0.0,280255.5,Volume led,Tonnage moved
+Bluewave Logistics,Delhi,2026-09,1525.0,2670.5,4072512.5,339153.5,339153.5,0.0,280255.5,Volume led,Tonnage moved
+Bluewave Logistics,Delhi,2026-10,1652.0,2670.5,4411666.0,339153.5,339153.5,0.0,280255.5,Volume led,Tonnage moved
+Bluewave Logistics,Delhi,2026-11,1462.0,2670.5,3904271.0,-507395.0,-507395.0,0.0,280255.5,Volume led,Tonnage moved
+Bluewave Logistics,Delhi,2026-12,1271.0,2670.5,3394205.5,-510065.5,-510065.5,0.0,280255.5,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-01,1205.0,1650.0,1988250.0,,,,0.0,Opening month,Opening month
+Deccan Roadways,Hyderabad,2026-02,1205.0,1650.0,1988250.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Deccan Roadways,Hyderabad,2026-03,1339.0,1650.0,2209350.0,221100.0,221100.0,0.0,0.0,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-04,1339.0,1650.0,2209350.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Deccan Roadways,Hyderabad,2026-05,1339.0,1650.0,2209350.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Deccan Roadways,Hyderabad,2026-06,1272.0,1650.0,2098800.0,-110550.0,-110550.0,0.0,0.0,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-07,1417.0,1650.0,2338050.0,239250.0,239250.0,0.0,0.0,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-08,1559.0,1650.0,2572350.0,234300.0,234300.0,0.0,0.0,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-09,1700.0,1650.0,2805000.0,232650.0,232650.0,0.0,0.0,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-10,1842.0,1699.5,3130479.0,325479.0,234300.0,91179.0,91179.0,Volume led,"Rate step landed this month, it repeats from here"
+Deccan Roadways,Hyderabad,2026-11,1630.0,1699.5,2770185.0,-360294.0,-360294.0,0.0,91179.0,Volume led,Tonnage moved
+Deccan Roadways,Hyderabad,2026-12,1417.0,1699.5,2408191.5,-361993.5,-361993.5,0.0,91179.0,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-01,523.0,1850.0,967550.0,,,,0.0,Opening month,Opening month
+Eastline Transport,Kolkata,2026-02,523.0,1850.0,967550.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Eastline Transport,Kolkata,2026-03,581.0,1850.0,1074850.0,107300.0,107300.0,0.0,0.0,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-04,581.0,1850.0,1074850.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Eastline Transport,Kolkata,2026-05,581.0,1850.0,1074850.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Eastline Transport,Kolkata,2026-06,552.0,1850.0,1021200.0,-53650.0,-53650.0,0.0,0.0,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-07,615.0,1850.0,1137750.0,116550.0,116550.0,0.0,0.0,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-08,676.0,1850.0,1250600.0,112850.0,112850.0,0.0,0.0,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-09,738.0,1850.0,1365300.0,114700.0,114700.0,0.0,0.0,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-10,799.0,1905.5,1522494.5,157194.5,112850.0,44344.5,44344.5,Volume led,"Rate step landed this month, it repeats from here"
+Eastline Transport,Kolkata,2026-11,707.0,1905.5,1347188.5,-175306.0,-175306.0,0.0,44344.5,Volume led,Tonnage moved
+Eastline Transport,Kolkata,2026-12,615.0,1905.5,1171882.5,-175306.0,-175306.0,0.0,44344.5,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-01,1112.0,2100.0,2335200.0,,,,0.0,Opening month,Opening month
+Konkan Carriers,Mumbai,2026-02,1112.0,2100.0,2335200.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Konkan Carriers,Mumbai,2026-03,1236.0,2100.0,2595600.0,260400.0,260400.0,0.0,0.0,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-04,1236.0,2100.0,2595600.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Konkan Carriers,Mumbai,2026-05,1236.0,2100.0,2595600.0,0.0,0.0,0.0,0.0,Volume led,Flat month
+Konkan Carriers,Mumbai,2026-06,1174.0,2100.0,2465400.0,-130200.0,-130200.0,0.0,0.0,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-07,1308.0,2289.0,2994012.0,528612.0,281400.0,247212.0,247212.0,Volume led,"Rate step landed this month, it repeats from here"
+Konkan Carriers,Mumbai,2026-08,1439.0,2289.0,3293871.0,299859.0,299859.0,0.0,247212.0,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-09,1570.0,2289.0,3593730.0,299859.0,299859.0,0.0,247212.0,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-10,1700.0,2289.0,3891300.0,297570.0,297570.0,0.0,247212.0,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-11,1504.0,2289.0,3442656.0,-448644.0,-448644.0,0.0,247212.0,Volume led,Tonnage moved
+Konkan Carriers,Mumbai,2026-12,1308.0,2289.0,2994012.0,-448644.0,-448644.0,0.0,247212.0,Volume led,Tonnage moved

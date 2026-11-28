@@ -46,6 +46,7 @@ SKUs and prices come from the invented practice pack in `../data`.
 | POST | `/grns` | Receipt. Accepted units to stock, the short to a claim with its claim-by date |
 | POST | `/vendor-invoices` | Three way match. Returns `matched` or `held` with the reasons |
 | GET | `/purchase-orders` | Every PO with its lines and open quantity, filterable by status |
+| GET | `/skus` | Read the master, filterable by vendor. Without it a caller can write a SKU but never look one up |
 | GET | `/stock` | On hand, allocated and free per SKU, summed from the ledger |
 | GET | `/claims` | Claims, filterable by side (`vendor` or `customer`) and status |
 
@@ -63,7 +64,7 @@ SKUs and prices come from the invented practice pack in `../data`.
 | GET | `/data-gaps` | Excess receipts and other gaps the flow found |
 | GET | `/health` | SKU count, open POs, open claims |
 
-18 endpoints over 16 paths. The full schema, with every request and response model, is in
+19 endpoints over 17 paths. The full schema, with every request and response model, is in
 the interactive docs.
 
 ## Running it
@@ -149,6 +150,29 @@ a fresh temp SQLite database seeded from `../data`, with the as-of date fixed at
 
 Run `python ../verify.py` from the repo root to confirm projects 1 to 4 still match all 75
 answer-key rows after any rule change here, because the rules are shared code.
+
+## API tests over HTTP (Postman)
+
+```bash
+cd 06-auto-replenishment
+uvicorn app.main:app --port 8000 &
+newman run postman/category-ops-api.postman_collection.json \
+  -e postman/local.postman_environment.json
+```
+
+28 requests, 90 assertions, in four folders: setup, P2P, O2C and the refusals. The
+collection picks its own SKU from `/skus` and `/stock` and chains PO, ASN, GRN, invoice
+and payment numbers through collection variables, so nothing is hardcoded. It runs on
+every push in `.github/workflows/ops-checks.yml`.
+
+pytest proves a rule against the database in-process; the collection proves the same rule
+over HTTP, with the status code and the error body a caller actually receives. See
+[`postman/README.md`](postman/) for what each folder covers and
+[`docs/api-testing-notes.md`](docs/api-testing-notes.md) for the reasoning.
+
+```
+requests 28   test-scripts 28   assertions 90   failed 0
+```
 
 ## Two minute demo
 

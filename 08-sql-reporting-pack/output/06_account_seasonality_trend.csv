@@ -1,0 +1,11 @@
+account_name,account_group,cost_type,fy_spend_rs,average_month_rs,peak_index,trough_index,spread,peak_month,trough_month,forecast_note
+Advertising & Promotions,Marketing,Variable,69255476.62,5771289.72,1.68,0.61,1.07,Oct,Jan,"Strongly seasonal, do not forecast on an average"
+Freight & Logistics,Logistics,Variable,116707821.5,9725651.79,1.33,0.8,0.53,Oct,Jan,"Some shape, check the profile"
+Repairs & Maintenance,Overheads,Variable,16912439.7,1409369.97,1.16,0.82,0.34,Sep,Jan,"Flat, an average is safe"
+Power & Utilities,Overheads,Variable,36852699.94,3071058.33,1.17,0.87,0.3,Apr,Nov,"Flat, an average is safe"
+Software Subscriptions,Overheads,Fixed,39564269.12,3297022.43,1.1,0.9,0.2,Aug,Mar,"Flat, an average is safe"
+Contract Labour,Personnel,Variable,32844343.12,2737028.59,1.07,0.93,0.13,Nov,Jun,"Flat, an average is safe"
+Salaries & Wages,Personnel,Fixed,173628400.0,14469033.33,1.05,0.92,0.13,Sep,Jan,"Flat, an average is safe"
+Warehousing,Logistics,Variable,26575168.81,2214597.4,1.06,0.94,0.11,Aug,Mar,"Flat, an average is safe"
+Travel & Conveyance,Overheads,Variable,14871461.72,1239288.48,1.03,0.97,0.06,Oct,Mar,"Flat, an average is safe"
+Professional Fees,Overheads,Fixed,35424646.88,2952053.91,1.02,0.98,0.05,Dec,May,"Flat, an average is safe"
