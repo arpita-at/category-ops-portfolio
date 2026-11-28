@@ -1,0 +1,23 @@
+Hi Neha,
+
+13 SKUs in the master need a fix before the next PO or ASN goes out.
+
+- SKU0231  R1 EAN missing: found blank, expected EAN present
+- SKU0258  R10 MRP differs from the MRP on an open PO: found master 1299 vs PO PO26015 MRP 1449, expected MRP 1449
+- SKU0288  R10 MRP differs from the MRP on an open PO: found master 799 vs PO PO26006 MRP 889, expected MRP 889
+- SKU0229  R12 Case pack missing or zero: found blank or 0, expected case pack greater than 0
+- SKU0225  R2 EAN not 13 digits: found 900000002252 (12 digits), expected 13 digits
+- SKU0207  R3 EAN check digit wrong: found 8900000002071 (check digit 1), expected check digit 8
+- SKU0261  R3 EAN check digit wrong: found 8900000002613 (check digit 3), expected check digit 0
+- SKU0273  R3 EAN check digit wrong: found 8900000002736 (check digit 6), expected check digit 3
+- SKU0263  R4 Same EAN on two SKUs: found 8900000000630 shared with SKU0063, expected EAN unique per SKU
+- SKU0218  R6 GST rate does not match the HSN map: found 12% on HSN 73239975, expected 18%
+- SKU0255  R8 Landing price above MRP: found landing 628.95 vs MRP 599, expected landing price at or below MRP
+- SKU0217  R9 Selling price above MRP: found selling 646.92 vs MRP 599, expected selling price at or below MRP
+- SKU0257  R9 Selling price above MRP: found selling 1078.92 vs MRP 999, expected selling price at or below MRP
+
+Each one blocks either the invoice, the ASN or the warehouse receipt.
+Please correct them in the item master and reply here once done.
+
+Thanks,
+Arpita

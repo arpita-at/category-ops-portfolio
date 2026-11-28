@@ -1,0 +1,76 @@
+project,entity,rule_or_case,detail
+P2,SKU0117,R1,EAN missing
+P2,SKU0231,R1,EAN missing
+P2,SKU0067,R1,EAN missing
+P2,SKU0133,R2,EAN has 12 digits
+P2,SKU0225,R2,EAN has 12 digits
+P2,SKU0189,R2,EAN has 12 digits
+P2,SKU0273,R3,EAN check digit wrong
+P2,SKU0127,R3,EAN check digit wrong
+P2,SKU0207,R3,EAN check digit wrong
+P2,SKU0261,R3,EAN check digit wrong
+P2,SKU0109,R4,EAN shared with SKU0065
+P2,SKU0065,R4,EAN shared with SKU0109
+P2,SKU0063,R4,EAN shared with SKU0263
+P2,SKU0263,R4,EAN shared with SKU0063
+P2,SKU0047,R5,HSN has 3 digits
+P2,SKU0139,R5,HSN has 3 digits
+P2,SKU0197,R5,HSN has 3 digits
+P2,SKU0015,R6,GST rate does not match HSN
+P2,SKU0075,R6,GST rate does not match HSN
+P2,SKU0159,R7,MRP is zero
+P2,SKU0007,R7,MRP is zero
+P2,SKU0199,R7,MRP is zero
+P2,SKU0045,R8,Landing price above MRP
+P2,SKU0177,R8,Landing price above MRP
+P2,SKU0255,R8,Landing price above MRP
+P2,SKU0257,R9,Selling price above MRP
+P2,SKU0217,R9,Selling price above MRP
+P2,SKU0059,R9,Selling price above MRP
+P2,SKU0083,R11,Dimension or weight missing
+P2,SKU0049,R11,Dimension or weight missing
+P2,SKU0169,R11,Dimension or weight missing
+P2,SKU0229,R12,Case pack missing
+P2,SKU0027,R12,Case pack missing
+P2,SKU0017,R12,Case pack missing
+P2,SKU0288,R10,PO PO26006 MRP 889 vs master 799
+P2,SKU0168,R10,PO PO26017 MRP 889 vs master 799
+P2,SKU0258,R10,PO PO26015 MRP 1449 vs master 1299
+P2,SKU0162,R10,PO PO26008 MRP 219 vs master 199
+P4,INV-0003,C5,SKU0143 is not on PO26003
+P4,INV-0006,C7,Header total is 500 more than the sum of lines
+P2,SKU0142,R1,EAN missing (invoiced SKU)
+P2,SKU0218,R6,GST rate does not match HSN (invoiced SKU)
+P4,INV-0013,C1,SKU0180 invoice price differs from PO landing price
+P4,INV-0013,C4,SKU0180 invoice price above MRP
+P4,INV-0018,C6,SKU0142 EAN missing in master
+P4,INV-0008,C8,SKU0218 GST rate does not match HSN
+P4,INV-0005,C1,SKU0288 invoiced at old landing price
+P4,INV-0005,C3,SKU0288 master MRP 799 vs PO MRP 889
+P4,INV-0016,C1,SKU0168 invoiced at old landing price
+P4,INV-0016,C3,SKU0168 master MRP 799 vs PO MRP 889
+P4,INV-0014,C1,SKU0258 invoiced at old landing price
+P4,INV-0014,C3,SKU0258 master MRP 1299 vs PO MRP 1449
+P4,INV-0007,C1,SKU0162 invoiced at old landing price
+P4,INV-0007,C3,SKU0162 master MRP 199 vs PO MRP 219
+P4,INV-0004,C1,SKU0060 invoice price 7% below PO landing price
+P4,INV-0010,C1,SKU0192 invoice price 7% below PO landing price
+P4,INV-0001,C2,SKU0044 invoiced 36 vs PO 24
+P1,PO26002|8900000001446,SHORT,short 10
+P1,PO26002|8900000002009,SHORT,short 22
+P1,PO26004|8900000000463,SHORT,short 14
+P1,PO26008|8900000001347,SHORT,short 12
+P1,PO26011|8900000001224,SHORT,short 6
+P1,PO26012|8900000002085,SHORT,short 20
+P1,PO26013|8900000000104,EXCESS,excess 6
+P1,PO26017|8900000001965,EXCESS,excess 6
+P1,PO26005,EXPIRED,"expired 2026-11-25, nothing shipped"
+P1,PO26019,EXPIRING,"expires 2026-12-04, nothing shipped"
+P3,SKU0278|Quick commerce,STOCKOUT_RISK,cover below lead time
+P3,SKU0050|Quick commerce,STOCKOUT_RISK,cover below lead time
+P3,SKU0198|Quick commerce,STOCKOUT_RISK,cover below lead time
+P3,SKU0158|Quick commerce,STOCKOUT_RISK,cover below lead time
+P3,SKU0064|Quick commerce,STOCKOUT_RISK,cover below lead time
+P3,SKU0260|Marketplace,DEAD_STOCK,"no sales in 30 days, stock on hand"
+P3,SKU0232|Marketplace,DEAD_STOCK,"no sales in 30 days, stock on hand"
+P3,SKU0102|Marketplace,DEAD_STOCK,"no sales in 30 days, stock on hand"

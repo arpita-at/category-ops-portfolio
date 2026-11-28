@@ -1,0 +1,301 @@
+sku,channel,on_hand
+SKU0002,Quick commerce,328
+SKU0002,Marketplace,38
+SKU0004,Quick commerce,101
+SKU0004,Marketplace,204
+SKU0006,Quick commerce,416
+SKU0006,Marketplace,64
+SKU0008,Quick commerce,36
+SKU0008,Marketplace,222
+SKU0010,Quick commerce,238
+SKU0010,Marketplace,181
+SKU0012,Quick commerce,455
+SKU0012,Marketplace,389
+SKU0014,Quick commerce,104
+SKU0014,Marketplace,443
+SKU0016,Quick commerce,226
+SKU0016,Marketplace,470
+SKU0018,Quick commerce,212
+SKU0018,Marketplace,208
+SKU0020,Quick commerce,484
+SKU0020,Marketplace,239
+SKU0022,Quick commerce,128
+SKU0022,Marketplace,46
+SKU0024,Quick commerce,462
+SKU0024,Marketplace,57
+SKU0026,Quick commerce,334
+SKU0026,Marketplace,415
+SKU0028,Quick commerce,126
+SKU0028,Marketplace,311
+SKU0030,Quick commerce,110
+SKU0030,Marketplace,107
+SKU0032,Quick commerce,367
+SKU0032,Marketplace,210
+SKU0034,Quick commerce,68
+SKU0034,Marketplace,268
+SKU0036,Quick commerce,204
+SKU0036,Marketplace,176
+SKU0038,Quick commerce,68
+SKU0038,Marketplace,233
+SKU0040,Quick commerce,158
+SKU0040,Marketplace,322
+SKU0042,Quick commerce,415
+SKU0042,Marketplace,282
+SKU0044,Quick commerce,77
+SKU0044,Marketplace,48
+SKU0046,Quick commerce,188
+SKU0046,Marketplace,139
+SKU0048,Quick commerce,145
+SKU0048,Marketplace,409
+SKU0050,Quick commerce,11
+SKU0050,Marketplace,237
+SKU0052,Quick commerce,327
+SKU0052,Marketplace,352
+SKU0054,Quick commerce,335
+SKU0054,Marketplace,359
+SKU0056,Quick commerce,343
+SKU0056,Marketplace,318
+SKU0058,Quick commerce,94
+SKU0058,Marketplace,469
+SKU0060,Quick commerce,424
+SKU0060,Marketplace,470
+SKU0062,Quick commerce,297
+SKU0062,Marketplace,362
+SKU0064,Quick commerce,5
+SKU0064,Marketplace,128
+SKU0066,Quick commerce,530
+SKU0066,Marketplace,349
+SKU0068,Quick commerce,168
+SKU0068,Marketplace,450
+SKU0070,Quick commerce,399
+SKU0070,Marketplace,286
+SKU0072,Quick commerce,301
+SKU0072,Marketplace,480
+SKU0074,Quick commerce,251
+SKU0074,Marketplace,99
+SKU0076,Quick commerce,122
+SKU0076,Marketplace,439
+SKU0078,Quick commerce,97
+SKU0078,Marketplace,151
+SKU0080,Quick commerce,167
+SKU0080,Marketplace,426
+SKU0082,Quick commerce,564
+SKU0082,Marketplace,186
+SKU0084,Quick commerce,268
+SKU0084,Marketplace,391
+SKU0086,Quick commerce,365
+SKU0086,Marketplace,465
+SKU0088,Quick commerce,305
+SKU0088,Marketplace,363
+SKU0090,Quick commerce,104
+SKU0090,Marketplace,238
+SKU0092,Quick commerce,369
+SKU0092,Marketplace,413
+SKU0094,Quick commerce,135
+SKU0094,Marketplace,123
+SKU0096,Quick commerce,504
+SKU0096,Marketplace,289
+SKU0098,Quick commerce,174
+SKU0098,Marketplace,416
+SKU0100,Quick commerce,69
+SKU0100,Marketplace,334
+SKU0102,Quick commerce,72
+SKU0102,Marketplace,43
+SKU0104,Quick commerce,40
+SKU0104,Marketplace,615
+SKU0106,Quick commerce,169
+SKU0106,Marketplace,176
+SKU0108,Quick commerce,382
+SKU0108,Marketplace,220
+SKU0110,Quick commerce,381
+SKU0110,Marketplace,283
+SKU0112,Quick commerce,211
+SKU0112,Marketplace,260
+SKU0114,Quick commerce,307
+SKU0114,Marketplace,159
+SKU0116,Quick commerce,168
+SKU0116,Marketplace,421
+SKU0118,Quick commerce,329
+SKU0118,Marketplace,569
+SKU0120,Quick commerce,79
+SKU0120,Marketplace,193
+SKU0122,Quick commerce,309
+SKU0122,Marketplace,311
+SKU0124,Quick commerce,73
+SKU0124,Marketplace,424
+SKU0126,Quick commerce,218
+SKU0126,Marketplace,190
+SKU0128,Quick commerce,211
+SKU0128,Marketplace,486
+SKU0130,Quick commerce,72
+SKU0130,Marketplace,251
+SKU0132,Quick commerce,104
+SKU0132,Marketplace,176
+SKU0134,Quick commerce,154
+SKU0134,Marketplace,239
+SKU0136,Quick commerce,157
+SKU0136,Marketplace,194
+SKU0138,Quick commerce,443
+SKU0138,Marketplace,208
+SKU0140,Quick commerce,54
+SKU0140,Marketplace,147
+SKU0142,Quick commerce,351
+SKU0142,Marketplace,38
+SKU0144,Quick commerce,65
+SKU0144,Marketplace,477
+SKU0146,Quick commerce,258
+SKU0146,Marketplace,536
+SKU0148,Quick commerce,242
+SKU0148,Marketplace,537
+SKU0150,Quick commerce,77
+SKU0150,Marketplace,293
+SKU0152,Quick commerce,151
+SKU0152,Marketplace,152
+SKU0154,Quick commerce,301
+SKU0154,Marketplace,131
+SKU0156,Quick commerce,290
+SKU0156,Marketplace,306
+SKU0158,Quick commerce,15
+SKU0158,Marketplace,36
+SKU0160,Quick commerce,507
+SKU0160,Marketplace,218
+SKU0162,Quick commerce,47
+SKU0162,Marketplace,367
+SKU0164,Quick commerce,82
+SKU0164,Marketplace,101
+SKU0166,Quick commerce,233
+SKU0166,Marketplace,151
+SKU0168,Quick commerce,295
+SKU0168,Marketplace,314
+SKU0170,Quick commerce,329
+SKU0170,Marketplace,326
+SKU0172,Quick commerce,484
+SKU0172,Marketplace,117
+SKU0174,Quick commerce,204
+SKU0174,Marketplace,360
+SKU0176,Quick commerce,307
+SKU0176,Marketplace,244
+SKU0178,Quick commerce,231
+SKU0178,Marketplace,90
+SKU0180,Quick commerce,235
+SKU0180,Marketplace,302
+SKU0182,Quick commerce,409
+SKU0182,Marketplace,307
+SKU0184,Quick commerce,523
+SKU0184,Marketplace,175
+SKU0186,Quick commerce,484
+SKU0186,Marketplace,463
+SKU0188,Quick commerce,348
+SKU0188,Marketplace,236
+SKU0190,Quick commerce,164
+SKU0190,Marketplace,102
+SKU0192,Quick commerce,108
+SKU0192,Marketplace,530
+SKU0194,Quick commerce,303
+SKU0194,Marketplace,330
+SKU0196,Quick commerce,190
+SKU0196,Marketplace,297
+SKU0198,Quick commerce,14
+SKU0198,Marketplace,214
+SKU0200,Quick commerce,65
+SKU0200,Marketplace,302
+SKU0202,Quick commerce,354
+SKU0202,Marketplace,296
+SKU0204,Quick commerce,287
+SKU0204,Marketplace,278
+SKU0206,Quick commerce,353
+SKU0206,Marketplace,303
+SKU0208,Quick commerce,130
+SKU0208,Marketplace,133
+SKU0210,Quick commerce,171
+SKU0210,Marketplace,193
+SKU0212,Quick commerce,322
+SKU0212,Marketplace,118
+SKU0214,Quick commerce,301
+SKU0214,Marketplace,182
+SKU0216,Quick commerce,267
+SKU0216,Marketplace,338
+SKU0218,Quick commerce,134
+SKU0218,Marketplace,55
+SKU0220,Quick commerce,293
+SKU0220,Marketplace,60
+SKU0222,Quick commerce,433
+SKU0222,Marketplace,387
+SKU0224,Quick commerce,31
+SKU0224,Marketplace,137
+SKU0226,Quick commerce,450
+SKU0226,Marketplace,48
+SKU0228,Quick commerce,238
+SKU0228,Marketplace,65
+SKU0230,Quick commerce,345
+SKU0230,Marketplace,473
+SKU0232,Quick commerce,102
+SKU0232,Marketplace,25
+SKU0234,Quick commerce,451
+SKU0234,Marketplace,379
+SKU0236,Quick commerce,252
+SKU0236,Marketplace,216
+SKU0238,Quick commerce,54
+SKU0238,Marketplace,421
+SKU0240,Quick commerce,166
+SKU0240,Marketplace,350
+SKU0242,Quick commerce,482
+SKU0242,Marketplace,99
+SKU0244,Quick commerce,40
+SKU0244,Marketplace,127
+SKU0246,Quick commerce,436
+SKU0246,Marketplace,82
+SKU0248,Quick commerce,280
+SKU0248,Marketplace,301
+SKU0250,Quick commerce,603
+SKU0250,Marketplace,290
+SKU0252,Quick commerce,461
+SKU0252,Marketplace,211
+SKU0254,Quick commerce,408
+SKU0254,Marketplace,559
+SKU0256,Quick commerce,55
+SKU0256,Marketplace,571
+SKU0258,Quick commerce,544
+SKU0258,Marketplace,323
+SKU0260,Quick commerce,305
+SKU0260,Marketplace,37
+SKU0262,Quick commerce,109
+SKU0262,Marketplace,44
+SKU0264,Quick commerce,243
+SKU0264,Marketplace,477
+SKU0266,Quick commerce,165
+SKU0266,Marketplace,167
+SKU0268,Quick commerce,119
+SKU0268,Marketplace,43
+SKU0270,Quick commerce,80
+SKU0270,Marketplace,374
+SKU0272,Quick commerce,178
+SKU0272,Marketplace,131
+SKU0274,Quick commerce,459
+SKU0274,Marketplace,106
+SKU0276,Quick commerce,156
+SKU0276,Marketplace,57
+SKU0278,Quick commerce,20
+SKU0278,Marketplace,192
+SKU0280,Quick commerce,263
+SKU0280,Marketplace,266
+SKU0282,Quick commerce,162
+SKU0282,Marketplace,69
+SKU0284,Quick commerce,91
+SKU0284,Marketplace,360
+SKU0286,Quick commerce,182
+SKU0286,Marketplace,188
+SKU0288,Quick commerce,281
+SKU0288,Marketplace,345
+SKU0290,Quick commerce,394
+SKU0290,Marketplace,52
+SKU0292,Quick commerce,48
+SKU0292,Marketplace,536
+SKU0294,Quick commerce,151
+SKU0294,Marketplace,220
+SKU0296,Quick commerce,264
+SKU0296,Marketplace,429
+SKU0298,Quick commerce,272
+SKU0298,Marketplace,184
+SKU0300,Quick commerce,149
+SKU0300,Marketplace,166

@@ -1,0 +1,28 @@
+brand,rule,rule_text,gaps
+Hearth & Home,R1,EAN missing,1
+Hearth & Home,R10,MRP differs from the MRP on an open PO,2
+Hearth & Home,R12,Case pack missing or zero,1
+Hearth & Home,R2,EAN not 13 digits,1
+Hearth & Home,R3,EAN check digit wrong,3
+Hearth & Home,R4,Same EAN on two SKUs,1
+Hearth & Home,R6,GST rate does not match the HSN map,1
+Hearth & Home,R8,Landing price above MRP,1
+Hearth & Home,R9,Selling price above MRP,2
+Little Nest,R1,EAN missing,2
+Little Nest,R10,MRP differs from the MRP on an open PO,2
+Little Nest,R11,"Length, width, height or weight missing",1
+Little Nest,R2,EAN not 13 digits,2
+Little Nest,R3,EAN check digit wrong,1
+Little Nest,R4,Same EAN on two SKUs,1
+Little Nest,R5,HSN missing or not 4-8 digits,2
+Little Nest,R7,MRP missing or zero,2
+Little Nest,R8,Landing price above MRP,1
+Toybox Co,R1,EAN missing,1
+Toybox Co,R11,"Length, width, height or weight missing",2
+Toybox Co,R12,Case pack missing or zero,2
+Toybox Co,R4,Same EAN on two SKUs,2
+Toybox Co,R5,HSN missing or not 4-8 digits,1
+Toybox Co,R6,GST rate does not match the HSN map,2
+Toybox Co,R7,MRP missing or zero,1
+Toybox Co,R8,Landing price above MRP,1
+Toybox Co,R9,Selling price above MRP,1

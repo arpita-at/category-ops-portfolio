@@ -1,0 +1,18 @@
+invoice_no,po_no,sku,check,check_text,invoice_value,expected_value,suggested_fix
+INV-0001,PO26001,SKU0044,C2,Invoice qty is more than the PO's open qty,invoiced 36,open 24 (PO 24),"Cut SKU0044 to 24 units, or raise the PO quantity"
+INV-0003,PO26003,SKU0143,C5,Invoiced SKU is not on the PO,SKU0143 on invoice,not on PO26003,"Remove SKU0143 from the invoice, or ask the buyer to add it to PO26003"
+INV-0004,PO26004,SKU0060,C1,Invoice price differs from the PO landing price by more than Rs 0.50,408.69,439.45,"Re-price SKU0060 to the PO landing price 439.45, or get the buyer to revise PO26004"
+INV-0005,PO26006,SKU0288,C1,Invoice price differs from the PO landing price by more than Rs 0.50,439.45,488.95,"Re-price SKU0288 to the PO landing price 488.95, or get the buyer to revise PO26006"
+INV-0005,PO26006,SKU0288,C3,MRP in the SKU master differs from the PO's MRP,master MRP 799,PO MRP 889,Update MRP for SKU0288 from 799 to 889
+INV-0006,PO26007,,C7,Invoice header total differs from the sum of its lines,"header 123,728.60","sum of lines 123,228.60","Re-issue the invoice header at 123,228.60 or add the missing line"
+INV-0007,PO26008,SKU0162,C1,Invoice price differs from the PO landing price by more than Rs 0.50,109.45,120.45,"Re-price SKU0162 to the PO landing price 120.45, or get the buyer to revise PO26008"
+INV-0007,PO26008,SKU0162,C3,MRP in the SKU master differs from the PO's MRP,master MRP 199,PO MRP 219,Update MRP for SKU0162 from 199 to 219
+INV-0008,PO26009,SKU0218,C8,GST rate on the SKU does not match its HSN,12% on HSN 73239975,18%,Set GST for SKU0218 to 18% to match HSN 73239975
+INV-0010,PO26011,SKU0192,C1,Invoice price differs from the PO landing price by more than Rs 0.50,178.51,191.95,"Re-price SKU0192 to the PO landing price 191.95, or get the buyer to revise PO26011"
+INV-0013,PO26014,SKU0180,C1,Invoice price differs from the PO landing price by more than Rs 0.50,830.96,439.45,"Re-price SKU0180 to the PO landing price 439.45, or get the buyer to revise PO26014"
+INV-0013,PO26014,SKU0180,C4,Invoice price is above MRP,830.96,MRP 799,Price SKU0180 at or below MRP 799
+INV-0014,PO26015,SKU0258,C1,Invoice price differs from the PO landing price by more than Rs 0.50,714.45,796.95,"Re-price SKU0258 to the PO landing price 796.95, or get the buyer to revise PO26015"
+INV-0014,PO26015,SKU0258,C3,MRP in the SKU master differs from the PO's MRP,master MRP 1299,PO MRP 1449,Update MRP for SKU0258 from 1299 to 1449
+INV-0016,PO26017,SKU0168,C1,Invoice price differs from the PO landing price by more than Rs 0.50,439.45,488.95,"Re-price SKU0168 to the PO landing price 488.95, or get the buyer to revise PO26017"
+INV-0016,PO26017,SKU0168,C3,MRP in the SKU master differs from the PO's MRP,master MRP 799,PO MRP 889,Update MRP for SKU0168 from 799 to 889
+INV-0018,PO26020,SKU0142,C6,EAN missing for an invoiced SKU,blank in master,13-digit EAN,Add the EAN for SKU0142 to the item master before the ASN

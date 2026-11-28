@@ -1,0 +1,62 @@
+# Re-runs every check on each push, and builds the Monday ops digest on a schedule.
+name: ops-checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 1"   # Monday 09:00 IST
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: SKU master data checker
+        working-directory: 02-sku-master-checker
+        run: python checker.py --data ../data
+
+      - name: Pre-ASN invoice check
+        working-directory: 04-pre-asn-check
+        run: python pre_asn_check.py --data ../data
+
+      - name: Rebuild the PO-to-GRN tracker
+        working-directory: 01-po-to-grn-tracker
+        run: python build_tracker.py --data ../data
+
+      - name: Rebuild the shortfall planner
+        working-directory: 03-shortfall-planner
+        run: python build_planner.py --data ../data
+
+      - name: Verify all four projects against the answer key
+        run: python verify.py
+
+      - name: Weekly ops digest
+        working-directory: 05-weekly-ops-digest
+        run: |
+          python weekly_digest.py --data ../data --asof 2026-11-30
+          cat output/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Auto-replenishment acceptance tests
+        working-directory: 06-auto-replenishment
+        run: python -m pytest tests -q
+
+      - name: Auto-replenishment simulated day
+        working-directory: 06-auto-replenishment
+        run: python jobs/run_day.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ops-reports
+          path: |
+            02-sku-master-checker/output/
+            04-pre-asn-check/output/
+            05-weekly-ops-digest/output/
+            01-po-to-grn-tracker/PO_to_GRN_Tracker.xlsx
+            03-shortfall-planner/Shortfall_Planner.xlsx
