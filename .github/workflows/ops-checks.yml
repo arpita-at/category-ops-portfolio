@@ -82,6 +82,13 @@ jobs:
         working-directory: 08-sql-reporting-pack
         run: python run_queries.py
 
+      - name: Python finance toolkit
+        working-directory: 09-python-finance-toolkit
+        run: |
+          pip install -r requirements.txt
+          python cli.py --all
+          python -m pytest tests -q
+
       - uses: actions/upload-artifact@v4
         with:
           name: ops-reports
@@ -93,3 +100,4 @@ jobs:
             03-shortfall-planner/Shortfall_Planner.xlsx
             07-budget-variance-analysis/Budget_Variance_Analysis.xlsx
             08-sql-reporting-pack/output/
+            09-python-finance-toolkit/output/

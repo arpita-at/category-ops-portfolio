@@ -1,6 +1,6 @@
 # Resume lines
 
-Eight lines, one per project, with the counts the repo actually produces.
+Nine lines, one per project, with the counts the repo actually produces.
 Repo: `github.com/arpita-at/category-ops-portfolio`
 
 **PO-to-GRN Tracker.** Built an Excel PO-to-GRN tracker for 20 POs and 150 SKUs across 3
@@ -31,3 +31,5 @@ fix.
 **Budget Variance Analysis (Excel).** Built a budget versus actual workbook over 7 cost centres, 10 accounts and 12 months, with 432 budget lines reconciled to the 1,358 transactions behind the actuals. Flags material variances on two gates, Rs 500,000 and 5% of budget, bridges the two largest cost lines into volume, mix and rate, forecasts the year on run rate against remaining budget, and drafts the commentary for the top ten adverse lines from the numbers alone. Found Rs 21.2 million adverse on Rs 387 million of year to date budget, 11 material lines of 36, and showed that Rs 2.52 million of the Rs 3.54 million salary overspend was rate and not headcount.
 
 **SQL Reporting Pack (SQL, SQLite).** Built a 6 table star schema over 1,358 spend transactions and 432 budget lines, with 12 commented window function and CTE queries answering the review questions a variance table cannot: vendor concentration (12 of 23 vendors carry 80% of spend), unit cost outliers against each vendor's own norm, budget burn against elapsed time, seasonality by account, and a month on month volume and rate split that dates every carrier's rate increase to the month. One standard library command rebuilds the database and writes 314 rows of CSV, and dashboard-spec.md specifies the Power BI page on top of it with the DAX written out.
+
+**Python Finance Toolkit (Python, pandas).** Rebuilt the Excel budget variance pack in pandas over the same 432 budget lines, 432 actual lines and 1,358 transactions, as four modules behind one argparse entry point: variance with both materiality gates, a volume, mix and rate bridge on the two largest cost lines, a two method full year forecast, and three matplotlib charts. 21 pytest cases assert the pandas figures equal the figures the Excel verifier prints, to the rupee, across the Rs 387 million budget, the Rs 21.2 million adverse variance, all 11 material lines, both bridges closing to zero and the full top ten adverse ranking. Two independent builds of the same calculation catch the logic errors a second pair of eyes on one spreadsheet does not.

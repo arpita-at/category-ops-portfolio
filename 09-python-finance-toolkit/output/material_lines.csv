@@ -1,0 +1,12 @@
+cost_centre,cost_centre_name,account,account_name,budget_amount,actual_amount,variance,variance_pct,direction,material,owner
+CC100,Sales & Marketing,6010,Salaries & Wages,18295200.0,17013600.0,-1281600.0,-0.07005116096025187,Favourable,True,Nikhil Rao
+CC100,Sales & Marketing,6200,Advertising & Promotions,41000000.0,46347814.3,5347814.299999997,0.13043449512195116,Adverse,True,Nikhil Rao
+CC200,Supply Chain,6100,Freight & Logistics,76653500.0,82319290.0,5665790.0,0.07391430267372005,Adverse,True,Devika Menon
+CC200,Supply Chain,6110,Warehousing,12600000.0,13479954.11,879954.1099999994,0.06983762777777773,Adverse,True,Devika Menon
+CC300,Plant Operations,6010,Salaries & Wages,36775200.0,39166150.0,2390950.0,0.0650152820378951,Adverse,True,Satish Kulkarni
+CC300,Plant Operations,6020,Contract Labour,16200000.0,18854697.88,2654697.879999999,0.16387023950617277,Adverse,True,Satish Kulkarni
+CC300,Plant Operations,6600,Repairs & Maintenance,8190000.0,8891982.87,701982.8699999992,0.08571219413919404,Adverse,True,Satish Kulkarni
+CC300,Plant Operations,6700,Power & Utilities,26520000.0,28557693.03,2037693.0300000012,0.07683608710407244,Adverse,True,Satish Kulkarni
+CC500,Information Technology,6010,Salaries & Wages,15338400.0,16359450.0,1021050.0,0.06656822093569081,Adverse,True,Arun Pillai
+CC500,Information Technology,6500,Software Subscriptions,17100000.0,19090030.77,1990030.7699999996,0.11637606842105261,Adverse,True,Arun Pillai
+CC700,Product Development,6400,Professional Fees,8550000.0,6678644.02,-1871355.9800000004,-0.2188720444444445,Favourable,True,Joseph Thomas

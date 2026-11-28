@@ -4,3 +4,5 @@ __pycache__/
 ~$*.xlsx
 .DS_Store
 *.log
+.pytest_cache/
+.venv/

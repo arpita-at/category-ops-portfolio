@@ -1,6 +1,6 @@
 # Category Ops Portfolio
 
-Eight small projects that guard the PO to GRN flow and the money behind it, built by **Arpita Tiwari** on one shared
+Nine small projects that guard the PO to GRN flow and the money behind it, built by **Arpita Tiwari** on one shared
 practice data pack.
 
 Each project protects a different step. The master checker and the pre-ASN check stop
@@ -20,7 +20,7 @@ SKU master  ->  PO  ->  Invoice  ->  ASN  ->  GRN  ->  Short claim
 All brands, vendors, SKUs, POs and invoices are invented for practice. Nothing here comes
 from a real company.
 
-## The eight projects
+## The nine projects
 
 | # | Project | Built with | What it answers |
 |---|---------|-----------|-----------------|
@@ -32,6 +32,7 @@ from a real company.
 | 6 | [Auto-Replenishment Service](06-auto-replenishment/) | FastAPI, SQLite | Runs procure to pay and order to cash, and refuses the writes that break a rule |
 | 7 | [Budget Variance Analysis](07-budget-variance-analysis/) | Excel | How big the variance is, whether it matters, what drove it, and what the year closes at |
 | 8 | [SQL Reporting Pack](08-sql-reporting-pack/) | SQL, SQLite | The review questions a variance table cannot answer: concentration, outliers, pace, drivers |
+| 9 | [Python Finance Toolkit](09-python-finance-toolkit/) | Python, pandas | The same variance pack rebuilt in pandas, and the test that proves it equals the Excel to the rupee |
 
 ### 1. PO-to-GRN Tracker
 
@@ -178,6 +179,24 @@ aggregation, and an exception report that stacks three unrelated tests with UNIO
 writes 314 rows of CSV with no dependencies beyond the standard library. `dashboard-spec.md`
 is the Power BI page that sits on top: the model, every DAX measure written out, the slicers,
 and the reason each visual earns its place.
+
+### 9. Python Finance Toolkit
+
+The project 07 pack again, this time in pandas, reading the same seven CSVs rather than a
+copy of them. `variance.py` builds the cost centre and account table, applies both
+materiality gates and splits salaries and freight into volume, mix and rate. `forecast.py`
+runs the two full year methods side by side. `charts.py` writes three plain matplotlib PNGs.
+`cli.py` runs any part or all of it and exits non-zero if a self-check fails.
+
+The reason it exists is the test file. `tests/test_matches_excel.py` holds 21 cases whose
+expected values were copied out of the console of
+`07-budget-variance-analysis/verify_workbook.py`, not out of this project's own output, and
+asserts that the pandas figures match to the rupee: **Rs 387,160,500 of budget,
+Rs 21,213,280 adverse, 11 material lines of 36, both bridges closing to zero, and the top
+ten adverse ranking in the same order**. A SUMIFS pointing at the wrong column and a
+`groupby` on the wrong key do not fail the same way, so two independent builds of one
+calculation catch logic that a second read of one spreadsheet does not. Excel is where the
+pack is reviewed. Python is where it is proved.
 
 ## Running it yourself
 

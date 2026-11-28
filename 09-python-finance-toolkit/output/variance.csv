@@ -1,0 +1,37 @@
+cost_centre,cost_centre_name,account,account_name,budget_amount,actual_amount,variance,variance_pct,direction,material,owner
+CC100,Sales & Marketing,6010,Salaries & Wages,18295200.0,17013600.0,-1281600.0,-0.07005116096025187,Favourable,True,Nikhil Rao
+CC100,Sales & Marketing,6200,Advertising & Promotions,41000000.0,46347814.3,5347814.299999997,0.13043449512195116,Adverse,True,Nikhil Rao
+CC100,Sales & Marketing,6300,Travel & Conveyance,4050000.0,4475549.74,425549.7400000002,0.10507400987654326,Adverse,False,Nikhil Rao
+CC100,Sales & Marketing,6400,Professional Fees,2700000.0,2689049.84,-10950.160000000149,-0.00405561481481487,Favourable,False,Nikhil Rao
+CC100,Sales & Marketing,6500,Software Subscriptions,1620000.0,1633107.52,13107.520000000019,0.008091061728395074,Adverse,False,Nikhil Rao
+CC200,Supply Chain,6010,Salaries & Wages,20466600.0,21218400.0,751800.0,0.036733018674327926,Adverse,False,Devika Menon
+CC200,Supply Chain,6020,Contract Labour,5400000.0,5414083.68,14083.679999999702,0.002608088888888834,Adverse,False,Devika Menon
+CC200,Supply Chain,6100,Freight & Logistics,76653500.0,82319290.0,5665790.0,0.07391430267372005,Adverse,True,Devika Menon
+CC200,Supply Chain,6110,Warehousing,12600000.0,13479954.11,879954.1099999994,0.06983762777777773,Adverse,True,Devika Menon
+CC200,Supply Chain,6300,Travel & Conveyance,1620000.0,1634456.07,14456.070000000065,0.00892350000000004,Adverse,False,Devika Menon
+CC200,Supply Chain,6500,Software Subscriptions,1080000.0,1084531.19,4531.189999999944,0.004195546296296244,Adverse,False,Devika Menon
+CC300,Plant Operations,6010,Salaries & Wages,36775200.0,39166150.0,2390950.0,0.0650152820378951,Adverse,True,Satish Kulkarni
+CC300,Plant Operations,6020,Contract Labour,16200000.0,18854697.88,2654697.879999999,0.16387023950617277,Adverse,True,Satish Kulkarni
+CC300,Plant Operations,6110,Warehousing,6300000.0,6349985.96,49985.95999999996,0.00793427936507936,Adverse,False,Satish Kulkarni
+CC300,Plant Operations,6300,Travel & Conveyance,810000.0,802410.65,-7589.349999999977,-0.009369567901234539,Favourable,False,Satish Kulkarni
+CC300,Plant Operations,6500,Software Subscriptions,810000.0,814236.58,4236.579999999958,0.005230345679012294,Adverse,False,Satish Kulkarni
+CC300,Plant Operations,6600,Repairs & Maintenance,8190000.0,8891982.87,701982.8699999992,0.08571219413919404,Adverse,True,Satish Kulkarni
+CC300,Plant Operations,6700,Power & Utilities,26520000.0,28557693.03,2037693.0300000012,0.07683608710407244,Adverse,True,Satish Kulkarni
+CC400,Finance & Accounts,6010,Salaries & Wages,12196800.0,12434400.0,237600.0,0.01948051948051948,Adverse,False,Ritu Sharma
+CC400,Finance & Accounts,6300,Travel & Conveyance,1080000.0,1068899.78,-11100.219999999972,-0.010277981481481456,Favourable,False,Ritu Sharma
+CC400,Finance & Accounts,6400,Professional Fees,7650000.0,7606339.16,-43660.83999999985,-0.005707299346405209,Favourable,False,Ritu Sharma
+CC400,Finance & Accounts,6500,Software Subscriptions,2340000.0,2324533.82,-15466.180000000168,-0.006609478632478704,Favourable,False,Ritu Sharma
+CC500,Information Technology,6010,Salaries & Wages,15338400.0,16359450.0,1021050.0,0.06656822093569081,Adverse,True,Arun Pillai
+CC500,Information Technology,6300,Travel & Conveyance,810000.0,804185.87,-5814.130000000005,-0.007177938271604944,Favourable,False,Arun Pillai
+CC500,Information Technology,6400,Professional Fees,6300000.0,6298484.9,-1515.0999999996275,-0.00024049206349200435,Favourable,False,Arun Pillai
+CC500,Information Technology,6500,Software Subscriptions,17100000.0,19090030.77,1990030.7699999996,0.11637606842105261,Adverse,True,Arun Pillai
+CC500,Information Technology,6600,Repairs & Maintenance,2002000.0,2004505.0,2505.0,0.0012512487512487513,Adverse,False,Arun Pillai
+CC600,Human Resources,6010,Salaries & Wages,7669200.0,7818600.0,149400.0,0.01948051948051948,Adverse,False,Fatima Shaikh
+CC600,Human Resources,6300,Travel & Conveyance,990000.0,978237.01,-11762.98999999999,-0.011881808080808071,Favourable,False,Fatima Shaikh
+CC600,Human Resources,6400,Professional Fees,3420000.0,3146788.28,-273211.7200000002,-0.07988646783625737,Favourable,False,Fatima Shaikh
+CC600,Human Resources,6500,Software Subscriptions,1350000.0,1351876.3900000001,1876.3900000001304,0.0013899185185186152,Adverse,False,Fatima Shaikh
+CC700,Product Development,6010,Salaries & Wages,13767600.0,14035800.0,268200.0,0.01948051948051948,Adverse,False,Joseph Thomas
+CC700,Product Development,6300,Travel & Conveyance,1350000.0,1350863.19,863.1899999999441,0.0006393999999999586,Adverse,False,Joseph Thomas
+CC700,Product Development,6400,Professional Fees,8550000.0,6678644.02,-1871355.9800000004,-0.2188720444444445,Favourable,True,Joseph Thomas
+CC700,Product Development,6500,Software Subscriptions,2700000.0,2703919.98,3919.9799999999814,0.0014518444444444375,Adverse,False,Joseph Thomas
+CC700,Product Development,6600,Repairs & Maintenance,1456000.0,1571228.74,115228.73999999999,0.07914061813186812,Adverse,False,Joseph Thomas
